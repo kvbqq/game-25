@@ -33,6 +33,10 @@ interface Procedures {
   game25_display_authorize: { Args: RoomId & { p_token: string }; Returns: { ok: true } | RpcError }
   game25_display_snapshot: { Args: RoomId; Returns: PublicLobbySnapshot | RpcError }
   game25_engine_snapshot: { Args: RoomId; Returns: EngineSnapshot | RpcError }
+  game25_sync_films: {
+    Args: RoomId & { p_durations: Record<string, number> }
+    Returns: { ok: true } | RpcError
+  }
   game25_presentation: {
     Args: RoomId & { p_game: string | null; p_version: number; p_action: string; p_ms: number | null }
     Returns: { ok: true } | RpcError

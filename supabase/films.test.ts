@@ -3,11 +3,11 @@ import { accepted, localRpc, openLocalDb } from './local-db'
 import { localTournament } from './local-engine'
 import type {LocalActor} from './local-db'
 
-it('separates video from the game clock, binds TV to one start and preserves fallback',async()=>{
+it.each([10,14])('separates film and game clocks and preserves fallback for %i players',async(size)=>{
   const db=await openLocalDb()
   try{
     await db.exec("insert into game25_private.film_catalog values ('minority','minority-'||repeat('a',64)||'.mp4',110000)")
-    const r=await localTournament(db,14)
+    const r=await localTournament(db,size)
     const control=async(actor:LocalActor,action:string,from= r.engine())=>{
       const s=await from
       return localRpc(db,actor,'game25_presentation',[r.id,s.game?.id??null,s.version,action,null])
@@ -48,7 +48,7 @@ it('separates video from the game clock, binds TV to one start and preserves fal
       expect((await r.engine()).game).toMatchObject({phase,configLocked:true,timerEnd:expect.any(String),config:state.game!.config})
     }
     await start('voting')
-    expect((await db.query('select * from game25_private.game_roster')).rows).toHaveLength(14)
+    expect((await db.query('select * from game25_private.game_roster')).rows).toHaveLength(size)
     for(const [module,phase,mode] of [
       ['dictator','dict_roles','missing'],['race','voting','missing'],['market','negotiation','missing'],
       ['mutiny','mutiny_expedition','missing'],['minority','voting','failed'],['minority','voting','skip'],
@@ -62,5 +62,30 @@ it('separates video from the game clock, binds TV to one start and preserves fal
       if(mode==='skip')accepted(await control(r.admin,'skip'))
       await start(phase)
     }
+  }finally{await db.close()}
+},30000)
+
+it('registers Blob metadata only for the owner and keeps old clips on partial scans',async()=>{
+  const db=await openLocalDb()
+  try {
+    const r=await localTournament(db,10)
+    const sync=(actor:LocalActor,data:unknown)=>localRpc(db,actor,'game25_sync_films',[r.id,JSON.stringify(data)])
+    for(const actor of [r.players[0],r.tv]) expect(await sync(actor,{market:5000})).toEqual({error:'forbidden'})
+    for(const bad of [{},{other:5000},{market:999},{market:3600001},{market:'5000'},{market:null},[]])
+      expect(await sync(r.admin,bad)).toEqual({error:'invalid_request'})
+    accepted(await sync(r.admin,{market:5000,race:62000,mutiny:60000,dictator:45000,minority:110000}))
+    accepted(await sync(r.admin,{market:8000}))
+    const state=await r.engine(r.tv)
+    expect(Object.keys(state.films!)).toHaveLength(5)
+    expect(state.films?.market).toEqual({path:'market.mp4',duration:8000})
+    expect((await r.engine(r.players[0])).films).toBeNull()
+    accepted(await sync(r.admin,{market:8000}))
+    expect((await r.engine()).version).toBe(state.version)
+    await db.exec('select game25_private.run_automation()')
+    accepted(await r.command('prepare',{mode:'automatic',module:'minority'}))
+    const s=await r.engine()
+    accepted(await localRpc(db,r.admin,'game25_presentation',[r.id,s.game?.id,s.version,'begin_game',null]))
+    expect((await r.engine(r.tv)).film?.path).toBe('minority.mp4')
+    expect(await sync(r.admin,{minority:9000})).toEqual({error:'invalid_phase'})
   }finally{await db.close()}
 },30000)

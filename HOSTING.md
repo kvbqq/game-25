@@ -18,7 +18,7 @@ npm run db:status
 npm run db:plan
 ```
 
-Sprawdź, czy widać właściwy projekt. Na pustej bazie powinny czekać 42 migracje od `00100` do `04200`. Jeśli plan się zgadza, wykonaj poniższe polecenia. Potwierdź wdrożenie w terminalu, gdy zapyta o nie CLI.
+Sprawdź, czy widać właściwy projekt. Na pustej bazie powinny czekać 44 migracje od `00100` do `04400`. Jeśli plan się zgadza, wykonaj poniższe polecenia. Potwierdź wdrożenie w terminalu, gdy zapyta o nie CLI.
 
 ```bash
 npm run db:push
@@ -58,6 +58,22 @@ npx vercel deploy --prod
 ```
 
 Zapisz adres produkcyjny. Do publicznego udostępnienia skonfiguruj [Cloudflare Turnstile w Supabase Auth](https://supabase.com/docs/guides/auth/auth-captcha) dla tej domeny. Sekret trafia do Supabase, publiczny klucz witryny do `VITE_TURNSTILE_SITE_KEY` w Vercel. Po zmianie zmiennych ponów wdrożenie. Dostęp do aplikacji sprawdź na telefonie bez zalogowanego konta Vercel.
+
+## Filmy instruktażowe z Vercel Blob
+
+Utwórz publiczny magazyn Blob w Vercel. Każdy, kto zna adres filmu, może go obejrzeć. Ustaw w projekcie publiczny adres magazynu jako `VITE_FILM_BLOB_URL` (np. `https://example.public.blob.vercel-storage.com`) i wdróż aplikację. Gra odczytuje pliki bez tokenu zapisu. W bazie muszą być wykonane migracje 04300 i 04400.
+
+W panelu Vercel otwórz magazyn, wybierz **Upload** i dodaj oryginalne MP4 do katalogu głównego. Zachowaj dokładną pisownię nazw.
+
+| Konkurencja | Plik |
+| --- | --- |
+| Mniejszość | `minority.mp4` |
+| Targ | `market.mp4` |
+| Dyktator | `dictator.mp4` |
+| Środkowy Wyścig | `race.mp4` |
+| Bunt na Statku | `mutiny.mp4` |
+
+W pokoju na `/admin` kliknij **Wczytaj filmy z Vercela**. Panel sprawdzi metadane w przeglądarce i zapisze w katalogu Supabase nazwy oraz czasy od 1 sekundy do godziny. Katalog jest wspólny dla wszystkich pokojów. Nieudana próba odczytu nie usuwa wcześniejszego wpisu. Sprawdź każdy film na urządzeniu TV i zaznacz **Pokazuj filmy przed konkurencjami**. W trybie automatycznym po zakończeniu lub pominięciu filmu gra czeka na omówienie zasad. Plików nie trzeba dodawać do Git ani ponawiać wdrożenia po ich wgraniu.
 
 ## 3. Rozgrywka
 

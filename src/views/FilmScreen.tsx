@@ -1,3 +1,4 @@
+import { filmUrl } from '../data/film-files'
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { lobbyRpc } from '../data/lobby-api'
 import type { LobbyClient } from '../data/lobby-api'
@@ -45,7 +46,7 @@ export function FilmScreen({client,tournament,state,refresh,source,attach}:{
   },[attach])
   const {film,version,game}=state
   const [message,setMessage]=useState('')
-  const url=import.meta.env.VITE_SUPABASE_URL.replace(/\/$/,'')+'/storage/v1/object/public/game25-instructions/'+source
+  const url=filmUrl(source)
   const phase=film?.state
   const at=film?.at
   const position=useEffectEvent(()=>film?filmPosition(film,estimatedServerTime(state.clock,monotonicNow())):0)
@@ -147,7 +148,7 @@ export function FilmScreen({client,tournament,state,refresh,source,attach}:{
   },[phase,at,version,game?.id,client,tournament])
 
   return <div hidden={!film} style={film?{position:'fixed',inset:0,zIndex:9999,background:'black',display:'grid',placeItems:'center'}:undefined}>
-    <video ref={bind} src={url} preload="auto" playsInline disablePictureInPicture disableRemotePlayback
+    <video ref={bind} src={url} preload={film ? 'auto' : 'metadata'} playsInline disablePictureInPicture disableRemotePlayback
       style={{width:'100%',height:'100%',position:'absolute',inset:0,objectFit:'contain'}}/>
     {film && message && <div style={{zIndex:1,background:'#000d',padding:'1rem',borderRadius:12}}>
       {message==='Odtwórz film z dźwiękiem'

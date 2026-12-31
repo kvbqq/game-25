@@ -360,7 +360,7 @@ export function EngineAdmin({ client, tournament, status, state, isTest, partici
     <div className="panel-stack engine-section">
       <LobbyErrorNotice error={mutation.error} />
       {status!=='finished' && (!active || (game?.automatic && !game.configLocked)) &&
-        <FilmPanel state={state} disabled={locked} act={filmCommand} bypass={()=>filmCommand('without_film')} />}
+        <FilmPanel client={client} tournament={tournament} refresh={refresh} state={state} disabled={locked} act={filmCommand} bypass={()=>filmCommand('without_film')} />}
       {game && active && !state.film && (game.automatic
         ? <AutoControls key={game.id} game={game} disabled={locked} ready={Boolean(state.automationReady)}
           test={isTest} participants={participants} command={command} startPlay={()=>filmCommand('start_play')} />
