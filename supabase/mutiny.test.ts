@@ -29,7 +29,7 @@ async function fixture(count=14,test=false) {
   return {...room,game,actors,expire,action}
 }
 
-for(const count of [12,13,14,15]) it(`losuje 15 miejsc kapitańskich bez powtórzenia w tej samej rundzie przy ${count} graczach`,async()=>{
+for(const count of [10,11,12,13,14,15]) it(`losuje 15 miejsc kapitańskich bez powtórzenia w tej samej rundzie przy ${count} graczach`,async()=>{
   const room=await fixture(count)
   expect(room.game.config).toMatchObject({rounds:5,rulesSeconds:30,expeditionSeconds:30,recruitSeconds:180,crewsSeconds:10,mutinySeconds:120,resultSeconds:20})
   accepted(await room.command('begin_game'))

@@ -55,8 +55,8 @@ export function AdminRoom({ client, tournament, onChange, onSelectRoom }: {
   const waitingForSnapshot = synchronizing || engine.synchronizing || Boolean(error || engine.error)
   const disabled = mutation.pending || waitingForSnapshot || finished
   const gameActive = gameIsOpen(game)
-  const startMessage = activeCount < 12
-    ? 'Rozpocząć turniej i zamknąć rejestrację? Aktywnych graczy jest mniej niż 12.'
+  const startMessage = activeCount < 10
+    ? 'Rozpocząć turniej i zamknąć rejestrację? Aktywnych graczy jest mniej niż 10.'
     : 'Rozpocząć turniej i zamknąć rejestrację?'
 
   return (

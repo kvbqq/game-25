@@ -43,13 +43,15 @@ async function setup(count = 14, trial = false, rounds = 1) {
   return { ...room, gameId: id, read, expire, action, prices, ledger }
 }
 
-for (const count of [12, 13, 14, 15]) {
+for (const count of [10, 11, 12, 13, 14, 15]) {
   it(`losuje unikalne, zbalansowane pary dla ${count} graczy`, async () => {
     const room = await setup(count)
     const roster = (await room.read()).market.roster
     const sizes = FRUITS.map((fruit) => roster.filter(({ fruits }) => fruits.includes(fruit)).length)
     expect(new Set(roster.map(({ fruits }) => [...fruits].sort().join(','))).size).toBe(count)
-    expect(sizes.slice().sort()).toEqual([...Array(2 * (15 - count)).fill(4), ...Array(6 - 2 * (15 - count)).fill(5)])
+    const base = Math.floor(2 * count / 6)
+    const larger = 2 * count % 6
+    expect(sizes.slice().sort()).toEqual([...Array(6 - larger).fill(base), ...Array(larger).fill(base + 1)])
     if (count === 14) {
       const low = FRUITS.filter((_, index) => sizes[index] === 4)
       const lowProducts = roster.map(({ fruits }) => fruits.filter((fruit) => low.includes(fruit)).length)

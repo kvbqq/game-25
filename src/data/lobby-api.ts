@@ -127,7 +127,7 @@ const messages: Record<string, string> = {
   dict_role_unavailable: 'Zwykły Faszysta występuje od 14 aktywnych uczestników.',
   dict_invalid_position: 'Wybierz pozycję mieszczącą się w aktualnym składzie konkurencji.',
   invalid_timer: 'Przekroczono limit timera lub operacja jest niedostępna.',
-  too_few_players: 'Do konkurencji potrzeba co najmniej 12 aktywnych uczestników.',
+  too_few_players: 'Do konkurencji potrzeba co najmniej 10 aktywnych uczestników.',
   module_unavailable: 'Ta konkurencja nie jest jeszcze dostępna.',
   module_completed: 'Ta konkurencja została już rozliczona w tym turnieju.',
   invalid_reason: 'Wpisz powód o długości do 160 znaków.',

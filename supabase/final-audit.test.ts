@@ -29,10 +29,10 @@ it('porównuje niezależne obliczenia Mniejszości, remisów i łupów z aktualn
   } finally { await db.close() }
 }, 25_000)
 
-it('porównuje wszystkie księgi jednego pełnego turnieju i niezależne obliczenia na rzeczywistych funkcjach SQL', async () => {
+it.each([10,14])('porównuje księgi pięciu gier z niezależnym przeliczeniem dla %i osób', async (size) => {
   const db=await openLocalDb()
   try {
-    const room=await localTournament(db,14)
+    const room=await localTournament(db,size)
     const ids=room.players.map((_,n)=>(n+1).toString())
     const snapshot=await room.lobby()
     const members=ids.map((n)=>snapshot.participants.find(({name})=>name===`Gracz ${n}`)!.id)
@@ -50,7 +50,7 @@ it('porównuje wszystkie księgi jednego pełnego turnieju i niezależne oblicze
       'race_summary','mutiny_expedition','mutiny_recruit','mutiny_vote','mutiny_summary'])
     const actorFor=(role:number|'tv'|'admin')=>role==='admin'?room.admin:role==='tv'?room.tv:room.players[role]
     const game=await playAudit({
-      ids:members,target:{p_tournament:room.id},scenario:'skrajny',
+      localClock:true,ids:members,target:{p_tournament:room.id},scenario:'skrajny',
       async read(role='admin') {
         const actor=actorFor(role)
         const state=await room.engine(actor)
@@ -78,6 +78,6 @@ it('porównuje wszystkie księgi jednego pełnego turnieju i niezależne oblicze
     expect(game.stages.map(({module})=>module)).toEqual(['minority','market','dictator','race','mutiny'])
     const { rows }=await db.query<{n:number}>(`select count(*)::int as n from game25_private.score_ledger l
       join game25_private.game_instances g on g.id=l.game_id where g.tournament_id=$1`,[room.id])
-    expect(rows[0].n).toBe(70)
+    expect(rows[0].n).toBe(5*size)
   } finally { await db.close() }
 }, 110_000)

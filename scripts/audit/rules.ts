@@ -39,8 +39,8 @@ export function sumInto(target: number[], values: readonly number[]) {
 }
 
 export interface Offer { actor: number; price: number | null }
-export function marketRound(markets: readonly (readonly Offer[])[]) {
-  const scores = zeros()
+export function marketRound(markets: readonly (readonly Offer[])[], size = players.length) {
+  const scores = Array<number>(size).fill(0)
   for (const offers of markets) {
     const valid = offers.filter(({ price }) => price !== null)
     if (!valid.length) continue
@@ -53,7 +53,7 @@ export function marketRound(markets: readonly (readonly Offer[])[]) {
 
 export function rewardRecipient(scores: readonly number[], decisions: ReadonlyMap<number, number | null>) {
   const winner = Math.max(...scores)
-  const choices = players.filter((id) => scores[id] === winner).map((id) => decisions.get(id))
+  const choices = scores.map((_,i) => i).filter((id) => scores[id] === winner).map((id) => decisions.get(id))
   const recipient = choices[0]
   return recipient != null && scores[recipient] < winner && choices.every((choice) => choice === recipient) ? recipient : null
 }
@@ -63,8 +63,16 @@ export function moveRace(positions: number[], moves: readonly Move[]) {
   for (const { card, direction, target } of moves) positions[target] += cardDistance(card) * direction
 }
 
-const racePoints = [0, 1, 2, 3, 5, 7, 10, 10, 7, 5, 3, 2, 1, 0]
+const raceTables: Record<number, number[]> = {
+  10: [0,1,3,6,10,10,6,3,1,0],
+  11: [0,1,2,4,7,10,7,4,2,1,0],
+  12: [0,1,2,4,7,10,10,7,4,2,1,0],
+  13: [0,1,2,3,5,7,10,7,5,3,2,1,0],
+  14: [0,1,2,3,5,7,10,10,7,5,3,2,1,0],
+  15: [0,1,2,3,4,5,7,10,7,5,4,3,2,1,0],
+}
 export function raceScores(positions: readonly number[], allies: readonly number[]) {
+  const racePoints = raceTables[positions.length]
   const own = ranking(positions).map((place, index) => {
     const tied = positions.filter((position) => position === positions[index]).length
     return point * racePoints.slice(place - 1, place - 1 + tied).reduce((a, b) => a + b, 0) / tied
@@ -97,7 +105,7 @@ export function dictatorScores(roles: readonly DictatorRole[], winner: Law, atta
 }
 
 export function finalDictatorWinner(roles: readonly DictatorRole[], votes: readonly (number | null)[]): Law {
-  const counts = zeros()
+  const counts = roles.map(() => 0)
   for (const [actor, target] of votes.entries()) if (target !== null && faction(roles[actor]) === 'democrat') counts[target]++
   const identity = roles.indexOf('dictator')
   return counts[identity] > 0 && counts.every((count, id) => id === identity || count < counts[identity]) ? 'democrat' : 'fascist'

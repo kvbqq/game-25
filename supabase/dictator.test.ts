@@ -56,7 +56,7 @@ async function nominate(room: Room) {
   return room.expectPhase('dict_vote')
 }
 
-for (const count of [12,13,14,15]) {
+for (const count of [10,11,12,13,14,15]) {
   it(`przydziela role i właściwą wiedzę dla ${count} uczestników`, async () => {
     const room = await setup(count)
     expect(room.people.filter(({ role }) => role === 'democrat')).toHaveLength(count - 7 - Number(count >= 14))
@@ -424,7 +424,7 @@ async function nominateDuringNegotiation(room: Room, avoid: string[] = []) {
   return room.expectPhase('dict_vote')
 }
 
-for (const count of [12,13,14,15]) {
+for (const count of [10,11,12,13,14,15]) {
   it(`w wersji 3 odlicza ${count - 2} głosujących i rozlicza wymagany próg dla ${count} osób`, async () => {
     const room = await setup(count,undefined,3)
     await room.expire('dict_roles')

@@ -1,3 +1,4 @@
+import { liveOrigin } from './live-support'
 import { randomUUID } from 'node:crypto'
 import { drill } from './event-drill'
 import { phoneDecision,sizes } from './event-phone'
@@ -64,7 +65,7 @@ for (const scenario of ['zwykły','awarie','skrajny'] as const satisfies readonl
       })
       page.on('request',(request)=>{
         const origin=new URL(request.url()).origin
-        if (origin === 'https://piuiewafydqazztrvtgt.supabase.co') usage.browserSupabaseRequests++
+        if (origin === liveOrigin()) usage.browserSupabaseRequests++
         else if (origin === new URL(baseURL!).origin) usage.browserFrontendRequests++
       })
       page.on('response',async (response)=>{

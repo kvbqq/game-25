@@ -6,8 +6,8 @@ import { FRUITS } from '../src/domain/market'
 import type { Fruit } from '../src/domain/market'
 import type { DictatorRole, Law } from '../src/domain/dictator'
 import type { Expedition } from '../src/domain/mutiny'
-import { dictatorScores, finalDictatorWinner, marketRound, minority, moveRace, mutinyShare, players, raceScores,
-  ranked, rewardRecipient, sumInto, zeros } from '../scripts/audit/rules'
+import { dictatorScores, finalDictatorWinner, marketRound, minority, moveRace, mutinyShare, raceScores,
+  ranked, rewardRecipient, sumInto } from '../scripts/audit/rules'
 import type { Attack, Move, Offer } from '../scripts/audit/rules'
 import { rpc } from './live-support'
 import { readAuditLobby } from './audit-recovery'
@@ -29,6 +29,7 @@ export interface Fixture {
   resumeMinority?: boolean
   resumeRace?: boolean
   resumeMutiny?: boolean
+  localClock?: boolean
   phones?: boolean
   minorityFault(game: GameSnapshot, submit: () => Promise<void>): Promise<void>
   observe(label: string): void
@@ -56,6 +57,9 @@ const phaseTimes = {
 } as const
 
 export async function playAudit(f: Fixture) {
+  const size = f.ids.length
+  const players = f.ids.map((_, i) => i)
+  const zeros = () => players.map(() => 0)
   const totals = zeros()
   const stages: { module: GameModule; rounds: number; seconds: number; points: number[] }[] = []
   let gameId = ''
@@ -70,7 +74,7 @@ export async function playAudit(f: Fixture) {
     await expect.poll(async () => {
       snapshot = await f.read('tv')
       return snapshot.game && condition(snapshot.game) ? 'gotowe' : `${snapshot.game?.phase ?? 'lobby'} / ${snapshot.game?.round?.number ?? '-'}`
-    }, { timeout:60_000, intervals:[350, 600], message:label }).toBe('gotowe')
+    }, { timeout:60_000, intervals:f.localClock ? [10] : [350, 600], message:label }).toBe('gotowe')
     return snapshot!.game!
   }
   const phase = (name: Phase, round?: number) => wait((game) =>
@@ -91,8 +95,8 @@ export async function playAudit(f: Fixture) {
   }
   function checkRows(rows: readonly Row[], scores: readonly number[], market = false, recipient: number | null = null) {
     const expected = ranked(scores, market, recipient)
-    expect(rows).toHaveLength(14)
-    expect(new Set(rows.map(({ id }) => id)).size).toBe(14)
+    expect(rows).toHaveLength(size)
+    expect(new Set(rows.map(({ id }) => id)).size).toBe(size)
     for (const { id, ...row } of rows) expect(row).toEqual(expected[index(id)])
     return expected
   }
@@ -101,7 +105,7 @@ export async function playAudit(f: Fixture) {
     await expect.poll(async () => {
       active=(await f.read('tv')).game
       return active?.phase==='completed'||active===null
-    },{timeout:60_000,message:`rozliczenie ${module}`}).toBe(true)
+    },{timeout:60_000,intervals:f.localClock ? [10] : undefined,message:`rozliczenie ${module}`}).toBe(true)
     const complete = active ?? await f.readHistory(gameId)
     if (module === 'minority') {
       const history = await f.readHistory(gameId)
@@ -118,7 +122,7 @@ export async function playAudit(f: Fixture) {
     const points = expected.map(({ units }) => units)
     sumInto(totals, points)
     const state = await readAuditLobby(role => f.read(role), f.observe)
-    expect(state.ranking).toHaveLength(14)
+    expect(state.ranking).toHaveLength(size)
     expect(state.history?.map(({ key }) => key)).toEqual([...stages.map((entry) => entry.module), module])
     for (const row of state.ranking) expect(row.units).toBe(totals[index(row.id)])
     stages.push({ module, rounds, seconds:Math.round((Date.now() - started)/1000), points })
@@ -140,7 +144,7 @@ export async function playAudit(f: Fixture) {
       const historical=resumed?.rounds.some(r=>r.number===round)
       const current = historical ? resumed! : await phase('voting', round)
       const votes = players.map((actor) => f.scenario === 'skrajny'
-        ? round === 1 ? 0 : round === 2 ? actor % 2 : round === 3 && actor === 0 ? null : actor === 13 ? 2 : actor % 2
+        ? round === 1 ? 0 : round === 2 ? actor % 2 : round === 3 && actor === 0 ? null : actor === size - 1 ? 2 : actor % 2
         : (actor + round + Number(actor % 3 === 0)) % 3)
       const cast = (actor: number, color = votes[actor], error?: string) => f.request(actor, 'game25_minority_vote', {
         ...f.target, p_game:current.id, p_round:current.round!.id, p_color:COLORS[color!],
@@ -240,12 +244,12 @@ export async function playAudit(f: Fixture) {
       const revealed = await wait((snapshot)=>snapshot.market!.rounds.some(({number})=>number===round),`wynik rundy Targu ${round}`)
       if (round===1) expect(revealed.market?.rounds.find(({number})=>number===1)?.markets.find(({fruit})=>fruit===proposals[2].secret))
         .toEqual({fruit:proposals[2].secret,secret:true})
-      sumInto(scores,marketRound(Object.values(margins)))
+      sumInto(scores,marketRound(Object.values(margins),size))
     }
     await phase('market_summary')
     const awards = new Map<number,number | null>()
     const winners = players.filter((actor)=>scores[actor]===Math.max(...scores))
-    if (winners.length<14) {
+    if (winners.length<size) {
       const reward = await phase('reward')
       const last = scores.indexOf(Math.min(...scores))
       await Promise.all(winners.map((actor)=>{
@@ -308,7 +312,7 @@ export async function playAudit(f: Fixture) {
         const deputy = index(own.candidates.find((candidate)=>convictedByTest===-1 || candidate!==id(convictedByTest))!)
         await select(leader,talking,'nominate',id(deputy))
         const voting = await phase('dict_vote',round)
-        expect(voting.round?.eligible).toBe(12)
+        expect(voting.round?.eligible).toBe(size-2)
         const no = f.scenario === 'skrajny' && round===1 || f.scenario === 'zwykły' && round===2 && attempt===0
         const voters = players.filter(actor => actor !== leader && actor !== deputy)
         if (f.dictatorProbe && round === 2) await f.dictatorProbe(voting, voters, !no)
@@ -316,7 +320,7 @@ export async function playAudit(f: Fixture) {
         const government = (snapshot: GameSnapshot) => snapshot.dictator!.publicHistory?.find(({number})=>number===round)
           ?.attempts.find((entry)=>entry.leader===id(leader) && entry.deputy===id(deputy) && entry.approved!==null)
         const result = await wait((snapshot)=>Boolean(government(snapshot)),`wynik głosowania rządu ${round}/${attempt+1}`)
-        expect(government(result)).toMatchObject({ approved:!no,yes:no?0:12,no:no?12:0 })
+        expect(government(result)).toMatchObject({ approved:!no,yes:no?0:size-2,no:no?size-2:0 })
         if (f.dictatorProbe && round === 2 && attempt === 1) return
         if (no && attempt===0) continue
         if (!no) {
@@ -376,7 +380,7 @@ export async function playAudit(f: Fixture) {
       const g=await phase('voting',round)
       expect(g.race!.roster.every(({ally})=>ally===null)).toBe(true)
       const card=round as Move['card']
-      const moves: Move[]=players.map((actor)=>({card,target:round<=3?actor:f.scenario==='skrajny'?(actor===0?1:0):(actor+1)%14,
+      const moves: Move[]=players.map((actor)=>({card,target:round<=3?actor:f.scenario==='skrajny'?(actor===0?1:0):(actor+1)%size,
         direction:(f.scenario==='skrajny' && round>=4 || (actor+round)%2===0)?1:-1}))
       await Promise.all(moves.map((move,actor)=>{
         const args={ ...f.target,p_game:g.id,p_round:g.round!.id,p_request:randomUUID(),
@@ -390,10 +394,10 @@ export async function playAudit(f: Fixture) {
       for (const row of result.race!.roster) expect(row.position).toBe(positions[index(row.id)])
     }
     const end=await phase('race_summary')
-    expect(end.race?.history).toHaveLength(84)
+    expect(end.race?.history).toHaveLength(6*size)
     const allies=zeros()
     for (const p of end.race!.roster) allies[index(p.id)]=index(p.ally!)
-    expect(new Set(allies).size).toBe(14)
+    expect(new Set(allies).size).toBe(size)
     expect(allies.every((ally,i)=>ally!==i && allies[ally]!==i)).toBe(true)
     await f.command('finish_race_summary')
     await finish('race',raceScores(positions,allies),6,started)

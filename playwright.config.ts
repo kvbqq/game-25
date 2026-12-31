@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test'
 import { loadEnv } from 'vite'
-import { publicAppOrigin, registrationOrigin } from './src/config/environment'
+import { registrationOrigin } from './src/config/environment'
 
 const port = Number(process.env.GAME25_E2E_PORT ?? 4173)
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Nieprawidłowy port Playwright.')
@@ -12,7 +12,12 @@ const audit = process.env.GAME25_AUDIT_LIVE === '1'
 const hosted = process.env.GAME25_HOSTED_E2E === '1'
 if ([live, lan, localEngine, audit].filter(Boolean).length > 1) throw new Error('Wybierz jeden tryb testów Playwright.')
 if (hosted && !live && !audit) throw new Error('Test wdrożenia wymaga trybu live lub audytu.')
-let baseURL = hosted ? publicAppOrigin : local
+let baseURL = local
+if (hosted) {
+  const origin = registrationOrigin(undefined, process.env.GAME25_HOSTED_URL ?? '')
+  if (!origin?.startsWith('https://')) throw Error('Ustaw GAME25_HOSTED_URL na adres HTTPS swojego wdrożenia.')
+  baseURL = origin
+}
 if (lan) {
   const env = loadEnv('development', process.cwd(), 'VITE_')
   const origin = registrationOrigin(env.VITE_APP_BASE_URL, local)

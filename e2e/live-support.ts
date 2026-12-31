@@ -10,12 +10,18 @@ import { loadEnv } from 'vite'
 import type { EngineAction, EngineOptions, EngineSnapshot, Phase } from '../src/domain/engine'
 import type { AdminLobbySnapshot } from '../src/domain/tournament'
 
+export function liveOrigin() {
+  const ref = process.env.GAME25_PROJECT_REF
+  if (!ref || !/^[a-z]{20}$/.test(ref) || ref === 'piuiewafydqazztrvtgt') throw Error('Ustaw własny GAME25_PROJECT_REF.')
+  return 'https://' + ref + '.supabase.co'
+}
+
 export function liveClient() {
   const env = loadEnv('development', process.cwd(), 'VITE_')
   const url = env.VITE_SUPABASE_URL
   const key = env.VITE_SUPABASE_PUBLISHABLE_KEY
-  if (!url || new URL(url).origin !== 'https://piuiewafydqazztrvtgt.supabase.co' || !key?.startsWith('sb_publishable_')) {
-    throw new Error('Testy live wymagają publicznej konfiguracji game25-dev w .env.local.')
+  if (!url || new URL(url).origin !== liveOrigin() || !key?.startsWith('sb_publishable_')) {
+    throw new Error('Testy live wymagają publicznej konfiguracji własnej bazy w .env.local.')
   }
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } })
 }

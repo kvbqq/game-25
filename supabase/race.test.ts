@@ -34,15 +34,17 @@ async function setup(count=14,bots=false) {
   return {...room,gameId:id,ids,move,phase,expire}
 }
 const tables = [
+  [0,1,3,6,10,10,6,3,1,0],
+  [0,1,2,4,7,10,7,4,2,1,0],
   [0,1,2,4,7,10,10,7,4,2,1,0],
   [0,1,2,3,5,7,10,7,5,3,2,1,0],
   [0,1,2,3,5,7,10,10,7,5,3,2,1,0],
   [0,1,2,3,4,5,7,10,7,5,4,3,2,1,0],
 ]
 
-for (const [index,points] of tables.entries()) {
-  it(`przydział, środek i dokładna punktacja dla ${12+index} uczestników`,async()=>{
-    const room=await setup(12+index)
+for (const points of tables) {
+  it(`przydział, środek i dokładna punktacja dla ${points.length} uczestników`,async()=>{
+    const room=await setup(points.length)
     const members=(await db.query<{participant_id:string;ally:string}>(
       'select participant_id,ally from game25_private.race_members where game_id=$1',[room.gameId])).rows
     const mapping = new Map(members.map(({participant_id,ally})=>[participant_id,ally]))
@@ -158,7 +160,7 @@ it('sześć rund przyjmuje każdą kartę raz, rozlicza równocześnie i zachowu
       const sorted=[...fifth].sort((a,b)=>b-a)
       const points=fifth.map((position)=>{
         const first=sorted.indexOf(position), last=sorted.lastIndexOf(position)
-        return tables[2].slice(first,last+1).reduce((a,b)=>a+b,0)*RACE_POINT_UNIT/(last-first+1)
+        return tables.find((table)=>table.length===ids.length)!.slice(first,last+1).reduce((a,b)=>a+b,0)*RACE_POINT_UNIT/(last-first+1)
       })
       const previous=result.roster.map(({id,ally})=>points[ids.indexOf(id)]+points[ids.indexOf(ally!)])
       const changes=result.roster.map(({name,place},i)=>({name,from:1+previous.filter((score)=>score>previous[i]).length,to:place!}))

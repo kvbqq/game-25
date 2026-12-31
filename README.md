@@ -2,25 +2,13 @@
 
 Lokalna aplikacja turniejowa z poczekalnią i silnikiem opartymi na Supabase. Panel administratora, uczestnik i ekran TV korzystają z odrębnych sesji. Dostępne są trzykolorowa Mniejszość, Targ V2, Dyktator, Środkowy Wyścig, Bunt na Statku i oficjalny ranking.
 
-## Konfiguracja projektu deweloperskiego Supabase
+**[Własny hosting i instrukcja turnieju dla 10 osób](HOSTING.md)**
 
-1. Zainstaluj zależności, zaloguj lokalne Supabase CLI i połącz katalog z projektem deweloperskim. Na komputerze z aktywnym logowaniem i istniejącym połączeniem przejdź do sprawdzenia historii.
+## Konfiguracja Supabase
 
-   ```powershell
-   npm.cmd ci
-   npx.cmd supabase login
-   npx.cmd supabase link --project-ref piuiewafydqazztrvtgt
-   npm.cmd run db:status
-   npm.cmd run db:plan
-   ```
+Wykonaj kroki z [instrukcji wdrożenia](HOSTING.md). Polecenia bazy wymagają zmiennej środowiskowej `GAME25_PROJECT_REF`. W PowerShell ustaw ją poleceniem `$env:GAME25_PROJECT_REF = 'IDENTYFIKATOR'`. Testy na wdrożeniu wymagają także `GAME25_HOSTED_URL` z adresem HTTPS Twojej aplikacji.
 
-   Polecenia npm wskazują wyłącznie `game25-dev` (`piuiewafydqazztrvtgt`) przez `--remote=<ref>`. `db:status` porównuje lokalne wersje z historią zdalną, `db:plan` pokazuje plan bez stosowania zmian, a `db:push` stosuje oczekujące pliki z [supabase/migrations](supabase/migrations). Te polecenia nie wymagają Dockera. [Supabase CLI i cele zdalne](https://supabase.com/docs/guides/local-development/local-and-hosted-projects)
-
-   Przy kolejnych etapach programowania dodaj nowy plik migracji, wykonaj `npm.cmd run check` i testy odpowiednie dla zmiany. Sprawdź `npm.cmd run db:status` i `npm.cmd run db:plan`. Jeśli plan obejmuje wyłącznie zweryfikowane, niedestrukcyjne migracje, wdroż je w tym samym etapie poleceniem `npm.cmd run db:push -- --yes`. Po wdrożeniu ponownie sprawdź historię, pusty plan i działanie zmienionej funkcji. Zgoda na ten proces obejmuje projekt `game25-dev`.
-
-   Gdy historia wskazuje rozbieżność po ręcznym uruchomieniu SQL, porównaj rzeczywiste definicje i ustawienia bazy z oczekiwanym stanem. Oznacz przez `migration repair --status applied` wyłącznie potwierdzone wersje. Plan pokazuje różnice w historii, więc sam nie wykrywa ręcznie zastosowanego SQL. Zmiany wprowadzaj nowymi plikami, zachowując istniejące dane i treść zastosowanych migracji. [Wdrażanie migracji Supabase](https://supabase.com/docs/guides/deployment/database-migrations)
-
-   Po migracji `01300` sprawdź w **Integrations → Cron**, czy `game25-automation` działa co 2 sekundy. W SQL Editor sprawdź, czy `last_tick_at` jest świeże. Przy braku potwierdzenia panel wstrzymuje automatyczny start. Zadania sekundowe wymagają zgodnej wersji PostgreSQL i aktywnego projektu. Na planie Free projekt może zostać wstrzymany za nieaktywność. [Supabase Cron](https://supabase.com/docs/guides/cron/quickstart) · [Plan Free](https://supabase.com/docs/guides/platform/billing-on-supabase)
+Po migracji `01300` sprawdź w **Integrations → Cron**, czy `game25-automation` działa co 2 sekundy. W SQL Editor sprawdź, czy `last_tick_at` jest świeże. Przy braku potwierdzenia panel wstrzymuje automatyczny start. Zadania sekundowe wymagają zgodnej wersji PostgreSQL i aktywnego projektu. Na planie Free projekt może zostać wstrzymany za nieaktywność. [Supabase Cron](https://supabase.com/docs/guides/cron/quickstart) · [Plan Free](https://supabase.com/docs/guides/platform/billing-on-supabase)
 
    ```sql
    select jobname, schedule, active
@@ -75,7 +63,7 @@ Po zmianie `.env.local` uruchom Vite ponownie. Samo `npm.cmd run dev` wystarcza 
 
 ## Pierwsza rozgrywka Mniejszości
 
-1. Zarejestruj 12–15 uczestników, najlepiej 14. Na własne głosy użyj oddzielnego profilu `/play`. W `/admin` otwórz bieżący turniej, kliknij **Rozpocznij turniej**, a następnie **Mniejszość**.
+1. Zarejestruj 10–15 uczestników. Na własne głosy użyj oddzielnego profilu `/play`. W `/admin` otwórz bieżący turniej, kliknij **Rozpocznij turniej**, a następnie **Mniejszość**.
 2. Przed startem zapisz liczbę rund i czasy. Domyślne wartości to 5 rund, 20 s wprowadzenia, 180 s wspólnych rozmów i głosowania, 15 s wyników rundy i 30 s końcowej klasyfikacji. Indywidualne wybory kolorów pozostają tajne także po rozliczeniu i w historii.
 3. Kliknij **Rozpocznij Mniejszość** albo **Rozpocznij z rundą próbną**. Głos można zatwierdzić od początku rundy. Serwer rozlicza komplet, także po 00:00. Próba przechodzi do rundy właściwej bez naliczenia punktów.
 4. Po ostatnim wyniku rundy serwer księguje ranking, prezentuje wyniki konkurencji i wraca do lobby. TV przełącza się wtedy na ranking generalny. Kolejną konkurencję wybiera administrator. **Zakończ turniej** pokazuje finał z podium.
@@ -144,7 +132,7 @@ Symulacja balansu wyścigu i porównanie Agenta używają modeli strategii z pow
 
 Scenariusze to `mixed`, `balanced`, `single`, `unanimous` i `random`. `--seed` pozwala powtórzyć losowe wybory. `--trial` dodaje próbę przed pięcioma właściwymi rundami. Symulator obsługuje od 2 do 15 fikcyjnych sesji.
 
-Aby rozegrać ręcznie turniej z 2–11 osobami, użyj odrębnej lokalnej instancji Supabase z migracjami, własnym kontem testowym i osobną publiczną konfiguracją aplikacji. Tylko w SQL Editor tej instancji uruchom:
+Aby rozegrać ręcznie Mniejszość z 2–9 osobami, użyj odrębnej lokalnej instancji Supabase z migracjami, własnym kontem testowym i osobną publiczną konfiguracją aplikacji. Tylko w SQL Editor tej instancji uruchom:
 
 ```sql
 update game25_private.engine_settings set allow_small_games = true where singleton;
@@ -155,9 +143,9 @@ Właściwy projekt stosuje domyślne `false`. Przełącznik jest dostępny wył�
 ## Stan i uprawnienia
 
 - Administrator zarządza własnymi turniejami. Reset lub ręczne dodanie tworzą osobny jednorazowy kod dla wskazanego gracza. Prywatne kody wydane graczom są dostępne wyłącznie bieżącej sesji i są przechowywane w bazie w postaci skrótu.
-- Przywrócenie i dołączenie wymagają wolnego miejsca w limicie 15 aktywnych uczestników. Wycofanie zachowuje identyfikator i historię wpisu. Przy mniej niż 12 aktywnych graczach panel ostrzega przed rozpoczęciem.
+- Przywrócenie i dołączenie wymagają wolnego miejsca w limicie 15 aktywnych uczestników. Wycofanie zachowuje identyfikator i historię wpisu. Przy mniej niż 10 aktywnych graczach panel ostrzega przed rozpoczęciem.
 - Realtime powiadamia trzy widoki o zmianie. Widoki pobierają aktualną projekcję po odzyskaniu sieci i powrocie do karty. Niezależnie od powiadomień odczyt turnieju odbywa się co 15 sekund, a stanu gry co 3 sekundy. Po 65 sekundach bez potwierdzenia obecności serwer uznaje uczestnika za rozłączonego.
-- Ranking uwzględnia wyłącznie oficjalnie rozliczone konkurencje. Jednostki całkowite zachowują dokładne wartości i remisy dla 12–15 osób. W razie jednej sklasyfikowanej osoby przyznano by 0 punktów. Wycofanie zachowuje dorobek, a nowszy uczestnik zaczyna od zera.
+- Ranking uwzględnia wyłącznie oficjalnie rozliczone konkurencje. Jednostki całkowite zachowują dokładne wartości i remisy dla 10–15 osób. W razie jednej sklasyfikowanej osoby przyznano by 0 punktów. Wycofanie zachowuje dorobek, a nowszy uczestnik zaczyna od zera.
 - Po awarii automat wykonuje najwyżej jedno przejście dla pokoju w danym przebiegu. Jeżeli negocjacje są co najmniej 30 sekund po terminie, automat je wstrzymuje. Przycisk **Wznów** uruchamia pełny czas tej fazy. Oczekiwanie przy 00:00 w głosowaniu, cenach lub przy wyborze nagrody zachowuje decyzje i nie wstrzymuje fazy.
 - W `/admin` po rozwinięciu **Opcje zaawansowane turnieju** widać stan połączenia, ostatni poprawny przebieg, liczbę połączonych i rozłączonych graczy, fazę, termin oraz ostatni kod błędu automatyzacji danego pokoju.
 - **Archiwum i czyszczenie** pokazuje podgląd niebieżących pokoi testowych oraz zamkniętych, pustych i nieużywanych poczekalni właściwych. Zaznaczenie i osobne potwierdzenie trwale usuwa dane wybranych pokoi. Serwer odrzuca zmianę stanu od czasu podglądu i chroni turnieje właściwe, które już rozpoczęto.
@@ -193,7 +181,7 @@ Remove-Item Env:GAME25_LOCAL_ENGINE_E2E
 
 ### Supabase live na tym samym komputerze
 
-1. W projekcie `game25-dev` przejdź do **Authentication → Users → Add user → Create user**. Utwórz osobne konto z adresem e-mail i silnym hasłem. Zaznacz **Auto Confirm User** i skopiuj jego **User UID**. W **SQL Editor** nadaj uprawnienie administratora GAME25, podstawiając ten UID.
+1. W swoim projekcie przejdź do **Authentication → Users → Add user → Create user**. Utwórz osobne konto z adresem e-mail i silnym hasłem. Zaznacz **Auto Confirm User** i skopiuj jego **User UID**. W **SQL Editor** nadaj uprawnienie administratora GAME25, podstawiając ten UID.
 
    ```sql
    insert into game25_private.admins (user_id)
@@ -203,7 +191,7 @@ Remove-Item Env:GAME25_LOCAL_ENGINE_E2E
    on conflict do nothing;
    ```
 
-2. W `.env.local` ustaw publiczny adres `https://piuiewafydqazztrvtgt.supabase.co` i klucz `VITE_SUPABASE_PUBLISHABLE_KEY` typu `sb_publishable_`. Projekt deweloperski musi pozwalać na logowanie e-mailem i anonimowe sesje testowe. Suite używa adresu `http://127.0.0.1:4173`, więc `VITE_APP_BASE_URL` jest zbędne. Playwright wykonuje żądania Auth, REST i Realtime do zdalnego projektu. Interaktywne CAPTCHA wymaga osobnego sposobu autoryzacji sesji testowej. [Konfiguracja Supabase Auth](https://supabase.com/docs/guides/auth/general-configuration)
+2. W `.env.local` ustaw publiczny adres `https://IDENTYFIKATOR.supabase.co` i klucz `VITE_SUPABASE_PUBLISHABLE_KEY` typu `sb_publishable_`. Projekt deweloperski musi pozwalać na logowanie e-mailem i anonimowe sesje testowe. Suite używa adresu `http://127.0.0.1:4173`, więc `VITE_APP_BASE_URL` jest zbędne. Playwright wykonuje żądania Auth, REST i Realtime do zdalnego projektu. Interaktywne CAPTCHA wymaga osobnego sposobu autoryzacji sesji testowej. [Konfiguracja Supabase Auth](https://supabase.com/docs/guides/auth/general-configuration)
 
 3. Uruchom w PowerShellu. Dane konta pozostają w procesie. Opcjonalny plik poza repozytorium przechowuje wyłącznie zaszyfrowane tokeny gości, aby można było ponowić próbę bez nowych rejestracji.
 
@@ -230,7 +218,7 @@ Przy pustej puli testy live zakładają 16 sesji gości. Te same sesje służą 
 
 Symulacje wykonasz lokalnie poleceniem `node scripts/audit/report.ts 20261219 6000 3000`. Wyniki i wykresy trafiają do `docs/audit/`.
 
-Do trzech pełnych prób na rzeczywistym Supabase użyj bloku PowerShell z logowaniem powyżej, zamieniając `GAME25_LIVE_TESTS` na `GAME25_AUDIT_LIVE` także w poleceniu czyszczącym środowisko. Zachowaj `--workers 1`, aby próby ponownie użyły tych samych sesji. Testy używają lokalnego frontendu i pokojów testowych w `game25-dev`. Szczegóły zawiera [raport audytu](docs/FINAL_AUDIT_REPORT.md).
+Do trzech pełnych prób na rzeczywistym Supabase użyj bloku PowerShell z logowaniem powyżej, zamieniając `GAME25_LIVE_TESTS` na `GAME25_AUDIT_LIVE` także w poleceniu czyszczącym środowisko. Zachowaj `--workers 1`, aby próby ponownie użyły tych samych sesji. Testy używają lokalnego frontendu i pokojów testowych we własnym projekcie. Szczegóły zawiera [raport audytu](docs/FINAL_AUDIT_REPORT.md).
 
 ### Oddzielna próba QR i LAN
 

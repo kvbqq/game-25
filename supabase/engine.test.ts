@@ -32,7 +32,7 @@ function roundId(game: GameSnapshot): string {
 }
 
 describe('Mniejszość i ranking na PostgreSQL', () => {
-  it.each([12, 13, 14, 15])('rozlicza wszystkie trójkolorowe rozkłady i brakujące głosy dla %i uczestników', async (size) => {
+  it.each([10, 11, 12, 13, 14, 15])('rozlicza wszystkie trójkolorowe rozkłady i brakujące głosy dla %i uczestników', async (size) => {
     const { rows } = await db.query<{ red: number; blue: number; green: number; result: ReturnType<typeof rules> }>(`
       select red, blue, green, game25_private.minority_result(red, blue, green) as result
       from generate_series(0, $1::integer) as red cross join lateral generate_series(0, $1 - red) as blue
@@ -42,7 +42,7 @@ describe('Mniejszość i ranking na PostgreSQL', () => {
     for (const { red, blue, green, result } of rows) expect(result).toEqual(rules(red, blue, green))
   })
 
-  it.each([12, 13, 14, 15])('rozgrywa pięć rund dla %i uczestników, zachowuje tajność i księguje ranking raz', async (size) => {
+  it.each([10, 11, 12, 13, 14, 15])('rozgrywa pięć rund dla %i uczestników, zachowuje tajność i księguje ranking raz', async (size) => {
     const game = await localTournament(db, size)
     accepted(await game.command('prepare', { module: 'minority' }))
     const revealMode = size % 2 === 0 ? 'after_game' : 'each_round'

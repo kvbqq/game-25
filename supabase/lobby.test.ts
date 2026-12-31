@@ -94,7 +94,7 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close() })
 
 describe('migracje poczekalni', () => {
-  it.each([12, 13, 14, 15])('rejestruje %i odrębnych uczestników', async (count) => {
+  it.each([10, 11, 12, 13, 14, 15])('rejestruje %i odrębnych uczestników', async (count) => {
     const room = await create()
     const users = await Promise.all(Array.from({ length: count }, () => actor()))
     for (const [index, user] of users.entries()) value(await submit(user, room.roomCode, 'join', `Gracz ${index + 1}`))

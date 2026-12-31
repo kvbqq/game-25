@@ -1,3 +1,4 @@
+import { liveOrigin } from './live-support'
 import { randomUUID } from 'node:crypto'
 import { writeFile } from 'node:fs/promises'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -94,10 +95,10 @@ test('etap 10.1 · synchronizacja 14 aktywnych kontrolerów na Vercel', async ({
     contexts.push(context)
     await seedBrowser(context, baseURL!, client, role, room.id)
     const page = await context.newPage()
-    page.on('request', (request) => { if (request.url().includes('piuiewafydqazztrvtgt.supabase.co/rest/v1/rpc/')) metrics.rpc++ })
-    page.on('requestfailed', (request) => { if (request.url().includes('piuiewafydqazztrvtgt.supabase.co/rest/v1/rpc/')) metrics.failed++ })
+    page.on('request', (request) => { if (request.url().includes(liveOrigin() + '/rest/v1/rpc/')) metrics.rpc++ })
+    page.on('requestfailed', (request) => { if (request.url().includes(liveOrigin() + '/rest/v1/rpc/')) metrics.failed++ })
     page.on('response', (response) => {
-      if (!response.url().includes('piuiewafydqazztrvtgt.supabase.co/rest/v1/rpc/')) return
+      if (!response.url().includes(liveOrigin() + '/rest/v1/rpc/')) return
       if (response.status() === 429) metrics.http429++
       if (response.status() >= 500) metrics.http5xx++
     })

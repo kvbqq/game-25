@@ -1,8 +1,7 @@
-export const publicAppOrigin = 'https://game25-peach.vercel.app'
-
 export function registrationOrigin(configured: string | undefined, current: string): string | null {
   try {
-    if (new URL(current).hostname.endsWith('.vercel.app')) return publicAppOrigin
+    // Hosted links, including the private TV token, must stay on this deployment.
+    if (new URL(current).protocol === 'https:') configured = undefined
     const url = new URL(configured?.trim() || current)
     if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null
     if (/^(localhost\.?|(?:.*\.)localhost\.?|127\..*|0\.0\.0\.0|\[::1\]|\[::\])$/i.test(url.hostname)) return null

@@ -10,7 +10,8 @@ const base=join(process.env.LOCALAPPDATA,'GAME25-video-tools')
 const source=process.env.GAME25_VIDEO_DIR || join(homedir(),'Desktop','capcut export','GAME25')
 const cache=join(base,'encoded')
 const names={minority:'START-MNIEJSZOSC',market:'TARG',dictator:'DYKTATOR',race:'WYSCIG',mutiny:'BUNT'}
-const project='piuiewafydqazztrvtgt'
+const project=process.env.GAME25_PROJECT_REF
+if (!/^[a-z]{20}$/.test(project || '') || project==='piuiewafydqazztrvtgt') throw Error('Ustaw GAME25_PROJECT_REF własnego projektu.')
 const bucket='game25-instructions'
 const limit=50*1024*1024
 const origin='https://'+project+'.supabase.co/storage/v1'
