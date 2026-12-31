@@ -1,0 +1,9 @@
+.env*
+.playwright/
+test-results/
+playwright-report/
+supabase/.temp/
+coverage/
+dist/
+*.mp4
+**/*.mp4

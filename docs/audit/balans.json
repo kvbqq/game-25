@@ -1,0 +1,2768 @@
+{
+  "schema": 1,
+  "players": 14,
+  "seed": {
+    "first": 20261219,
+    "last": 20267218,
+    "variantLast": 20264218
+  },
+  "paired": 6000,
+  "variants": 3000,
+  "fullTournaments": 24000,
+  "omissionTournaments": 30000,
+  "modules": [
+    "minority",
+    "market",
+    "dictator",
+    "race",
+    "mutiny"
+  ],
+  "profiles": [
+    "analityczny",
+    "współpracujący",
+    "oportunista",
+    "ryzykant",
+    "ostrożny",
+    "nieprzewidywalny",
+    "rankingowy"
+  ],
+  "prng": "Mulberry32; osobny strumień per gra; te same ziarna w porównaniach",
+  "digests": {
+    "scripts/audit": "beb6b812a53900b1c80d1c24c98d5b18ee5ee0b0a37585d55adfbad92cb4d3a7",
+    "supabase/migrations": "653616b4bf414d5f3bdc3fb88f8f442d66a1dc5f5167ae30c339289ca18fcd18"
+  },
+  "allianceDifference": {
+    "n": 6000,
+    "different": 0.9092,
+    "disjoint": 0.8928,
+    "meanRankChange": 4.3911
+  },
+  "summaries": [
+    {
+      "alliances": false,
+      "full": {
+        "n": 6000,
+        "points": {
+          "mean": 25.3446,
+          "p5": 15,
+          "p25": 21.1538,
+          "p50": 25.3846,
+          "p75": 29.6154,
+          "p95": 35.7692,
+          "histogram": [
+            2,
+            338,
+            3435,
+            12733,
+            22876,
+            24058,
+            14940,
+            4880,
+            703,
+            35,
+            0
+          ]
+        },
+        "gap": {
+          "mean": 2.9715,
+          "ci95": [
+            2.9066,
+            3.0365
+          ],
+          "p5": 0,
+          "p25": 1.1538,
+          "p50": 2.3077,
+          "p75": 4.2308,
+          "p95": 8.0769
+        },
+        "ties": 0.0532,
+        "locked": 0.0088,
+        "cannotLose": 0.0115,
+        "sameFinalAsBeforeMutiny": 0.462,
+        "meanChanges": 2.4568,
+        "meanDisjoint": 2.0438,
+        "anyChange": 0.9665,
+        "award": {
+          "frequency": 0.8422,
+          "meanBoost": 5.7245,
+          "changed": 0.0792,
+          "decisive": 0.0658
+        },
+        "behavior": {
+          "deals": 6.0338,
+          "defections": 0,
+          "helps": 3.7368,
+          "blocks": 16.2085,
+          "mutinies": 1.7745,
+          "loyalShips": 1.5727,
+          "stranded": 8.1365,
+          "randomLaws": 0.0807,
+          "governmentRejections": 0.852
+        },
+        "game": [
+          {
+            "game": "minority",
+            "leadTie": 0.1882,
+            "anyLeaderWins": 0.2327,
+            "uniqueLeaderWins": 0.1995,
+            "uniqueLeaderN": 4871,
+            "lastContainsWinner": 0.3207,
+            "lastPlayerWins": 0.039,
+            "leadChanged": 0,
+            "leadReplaced": 0,
+            "r": 0.3969,
+            "mean": 5
+          },
+          {
+            "game": "market",
+            "leadTie": 0.1017,
+            "anyLeaderWins": 0.2832,
+            "uniqueLeaderWins": 0.2601,
+            "uniqueLeaderN": 5390,
+            "lastContainsWinner": 0.0087,
+            "lastPlayerWins": 0.0026,
+            "leadChanged": 0.7802,
+            "leadReplaced": 0.5853,
+            "r": 0.4822,
+            "mean": 5.3446
+          },
+          {
+            "game": "dictator",
+            "leadTie": 0.0685,
+            "anyLeaderWins": 0.3697,
+            "uniqueLeaderWins": 0.3539,
+            "uniqueLeaderN": 5589,
+            "lastContainsWinner": 0,
+            "lastPlayerWins": 0,
+            "leadChanged": 0.5447,
+            "leadReplaced": 0.4675,
+            "r": 0.4231,
+            "mean": 5
+          },
+          {
+            "game": "race",
+            "leadTie": 0.0572,
+            "anyLeaderWins": 0.5308,
+            "uniqueLeaderWins": 0.5222,
+            "uniqueLeaderN": 5657,
+            "lastContainsWinner": 0,
+            "lastPlayerWins": 0,
+            "leadChanged": 0.594,
+            "leadReplaced": 0.5218,
+            "r": 0.4609,
+            "mean": 5
+          },
+          {
+            "game": "mutiny",
+            "leadTie": 0.0532,
+            "anyLeaderWins": 1,
+            "uniqueLeaderWins": 1,
+            "uniqueLeaderN": 5681,
+            "lastContainsWinner": 0,
+            "lastPlayerWins": 0,
+            "leadChanged": 0.538,
+            "leadReplaced": 0.4692,
+            "r": 0.3704,
+            "mean": 5
+          }
+        ],
+        "profilesByGame": {
+          "minority": {
+            "analityczny": {
+              "n": 12000,
+              "stage": 3.5999,
+              "total": 23.354,
+              "win": 0.0317,
+              "previous": 0
+            },
+            "nieprzewidywalny": {
+              "n": 12000,
+              "stage": 8.5944,
+              "total": 28.9013,
+              "win": 0.1496,
+              "previous": 0
+            },
+            "oportunista": {
+              "n": 12000,
+              "stage": 4.1708,
+              "total": 27.0717,
+              "win": 0.1002,
+              "previous": 0
+            },
+            "ostrożny": {
+              "n": 12000,
+              "stage": 4.36,
+              "total": 22.5441,
+              "win": 0.0212,
+              "previous": 0
+            },
+            "rankingowy": {
+              "n": 12000,
+              "stage": 4.1511,
+              "total": 26.7502,
+              "win": 0.0912,
+              "previous": 0
+            },
+            "ryzykant": {
+              "n": 12000,
+              "stage": 5.9384,
+              "total": 27.0859,
+              "win": 0.0904,
+              "previous": 0
+            },
+            "współpracujący": {
+              "n": 12000,
+              "stage": 4.1853,
+              "total": 21.7048,
+              "win": 0.0159,
+              "previous": 0
+            }
+          },
+          "market": {
+            "analityczny": {
+              "n": 12000,
+              "stage": 4.3133,
+              "total": 23.354,
+              "win": 0.0317,
+              "previous": 3.5999
+            },
+            "nieprzewidywalny": {
+              "n": 12000,
+              "stage": 5.9465,
+              "total": 28.9013,
+              "win": 0.1496,
+              "previous": 8.5944
+            },
+            "oportunista": {
+              "n": 12000,
+              "stage": 7.2563,
+              "total": 27.0717,
+              "win": 0.1002,
+              "previous": 4.1708
+            },
+            "ostrożny": {
+              "n": 12000,
+              "stage": 2.4358,
+              "total": 22.5441,
+              "win": 0.0212,
+              "previous": 4.36
+            },
+            "rankingowy": {
+              "n": 12000,
+              "stage": 7.0707,
+              "total": 26.7502,
+              "win": 0.0912,
+              "previous": 4.1511
+            },
+            "ryzykant": {
+              "n": 12000,
+              "stage": 8.095,
+              "total": 27.0859,
+              "win": 0.0904,
+              "previous": 5.9384
+            },
+            "współpracujący": {
+              "n": 12000,
+              "stage": 2.2945,
+              "total": 21.7048,
+              "win": 0.0159,
+              "previous": 4.1853
+            }
+          },
+          "dictator": {
+            "analityczny": {
+              "n": 12000,
+              "stage": 4.9365,
+              "total": 23.354,
+              "win": 0.0317,
+              "previous": 7.9132
+            },
+            "nieprzewidywalny": {
+              "n": 12000,
+              "stage": 5.0832,
+              "total": 28.9013,
+              "win": 0.1496,
+              "previous": 14.5409
+            },
+            "oportunista": {
+              "n": 12000,
+              "stage": 4.9957,
+              "total": 27.0717,
+              "win": 0.1002,
+              "previous": 11.4271
+            },
+            "ostrożny": {
+              "n": 12000,
+              "stage": 4.962,
+              "total": 22.5441,
+              "win": 0.0212,
+              "previous": 6.7958
+            },
+            "rankingowy": {
+              "n": 12000,
+              "stage": 5.0124,
+              "total": 26.7502,
+              "win": 0.0912,
+              "previous": 11.2218
+            },
+            "ryzykant": {
+              "n": 12000,
+              "stage": 5.0863,
+              "total": 27.0859,
+              "win": 0.0904,
+              "previous": 14.0334
+            },
+            "współpracujący": {
+              "n": 12000,
+              "stage": 4.924,
+              "total": 21.7048,
+              "win": 0.0159,
+              "previous": 6.4798
+            }
+          },
+          "race": {
+            "analityczny": {
+              "n": 12000,
+              "stage": 4.9542,
+              "total": 23.354,
+              "win": 0.0317,
+              "previous": 12.8497
+            },
+            "nieprzewidywalny": {
+              "n": 12000,
+              "stage": 4.8225,
+              "total": 28.9013,
+              "win": 0.1496,
+              "previous": 19.624
+            },
+            "oportunista": {
+              "n": 12000,
+              "stage": 5.0783,
+              "total": 27.0717,
+              "win": 0.1002,
+              "previous": 16.4228
+            },
+            "ostrożny": {
+              "n": 12000,
+              "stage": 5.0899,
+              "total": 22.5441,
+              "win": 0.0212,
+              "previous": 11.7578
+            },
+            "rankingowy": {
+              "n": 12000,
+              "stage": 5.0694,
+              "total": 26.7502,
+              "win": 0.0912,
+              "previous": 16.2342
+            },
+            "ryzykant": {
+              "n": 12000,
+              "stage": 4.916,
+              "total": 27.0859,
+              "win": 0.0904,
+              "previous": 19.1197
+            },
+            "współpracujący": {
+              "n": 12000,
+              "stage": 5.0697,
+              "total": 21.7048,
+              "win": 0.0159,
+              "previous": 11.4038
+            }
+          },
+          "mutiny": {
+            "analityczny": {
+              "n": 12000,
+              "stage": 5.5501,
+              "total": 23.354,
+              "win": 0.0317,
+              "previous": 17.8039
+            },
+            "nieprzewidywalny": {
+              "n": 12000,
+              "stage": 4.4548,
+              "total": 28.9013,
+              "win": 0.1496,
+              "previous": 24.4465
+            },
+            "oportunista": {
+              "n": 12000,
+              "stage": 5.5705,
+              "total": 27.0717,
+              "win": 0.1002,
+              "previous": 21.5012
+            },
+            "ostrożny": {
+              "n": 12000,
+              "stage": 5.6965,
+              "total": 22.5441,
+              "win": 0.0212,
+              "previous": 16.8477
+            },
+            "rankingowy": {
+              "n": 12000,
+              "stage": 5.4466,
+              "total": 26.7502,
+              "win": 0.0912,
+              "previous": 21.3036
+            },
+            "ryzykant": {
+              "n": 12000,
+              "stage": 3.0503,
+              "total": 27.0859,
+              "win": 0.0904,
+              "previous": 24.0357
+            },
+            "współpracujący": {
+              "n": 12000,
+              "stage": 5.2313,
+              "total": 21.7048,
+              "win": 0.0159,
+              "previous": 16.4735
+            }
+          }
+        },
+        "profiles": {
+          "analityczny": {
+            "n": 12000,
+            "stage": 5.5501,
+            "total": 23.354,
+            "win": 0.0317,
+            "previous": 17.8039
+          },
+          "nieprzewidywalny": {
+            "n": 12000,
+            "stage": 4.4548,
+            "total": 28.9013,
+            "win": 0.1496,
+            "previous": 24.4465
+          },
+          "oportunista": {
+            "n": 12000,
+            "stage": 5.5705,
+            "total": 27.0717,
+            "win": 0.1002,
+            "previous": 21.5012
+          },
+          "ostrożny": {
+            "n": 12000,
+            "stage": 5.6965,
+            "total": 22.5441,
+            "win": 0.0212,
+            "previous": 16.8477
+          },
+          "rankingowy": {
+            "n": 12000,
+            "stage": 5.4466,
+            "total": 26.7502,
+            "win": 0.0912,
+            "previous": 21.3036
+          },
+          "ryzykant": {
+            "n": 12000,
+            "stage": 3.0503,
+            "total": 27.0859,
+            "win": 0.0904,
+            "previous": 24.0357
+          },
+          "współpracujący": {
+            "n": 12000,
+            "stage": 5.2313,
+            "total": 21.7048,
+            "win": 0.0159,
+            "previous": 16.4735
+          }
+        },
+        "fruits": {
+          "apple+banana": {
+            "n": 5585,
+            "stage": 5.3591,
+            "total": 25.2868,
+            "win": 0.0713,
+            "previous": 4.9823
+          },
+          "apple+grape": {
+            "n": 5622,
+            "stage": 5.3839,
+            "total": 25.4131,
+            "win": 0.0744,
+            "previous": 4.9666
+          },
+          "apple+pineapple": {
+            "n": 5604,
+            "stage": 5.2863,
+            "total": 25.2929,
+            "win": 0.0691,
+            "previous": 5.0191
+          },
+          "apple+strawberry": {
+            "n": 5575,
+            "stage": 5.3554,
+            "total": 25.2967,
+            "win": 0.0689,
+            "previous": 4.97
+          },
+          "apple+watermelon": {
+            "n": 5574,
+            "stage": 5.3705,
+            "total": 25.3474,
+            "win": 0.0698,
+            "previous": 4.9756
+          },
+          "banana+grape": {
+            "n": 5632,
+            "stage": 5.3187,
+            "total": 25.3289,
+            "win": 0.0697,
+            "previous": 5.0217
+          },
+          "banana+pineapple": {
+            "n": 5617,
+            "stage": 5.2905,
+            "total": 25.365,
+            "win": 0.07,
+            "previous": 5.014
+          },
+          "banana+strawberry": {
+            "n": 5582,
+            "stage": 5.4031,
+            "total": 25.455,
+            "win": 0.0744,
+            "previous": 4.9796
+          },
+          "banana+watermelon": {
+            "n": 5601,
+            "stage": 5.3948,
+            "total": 25.5456,
+            "win": 0.0732,
+            "previous": 5.0563
+          },
+          "grape+pineapple": {
+            "n": 5573,
+            "stage": 5.3397,
+            "total": 25.2417,
+            "win": 0.0717,
+            "previous": 4.9968
+          },
+          "grape+watermelon": {
+            "n": 5598,
+            "stage": 5.3011,
+            "total": 25.4341,
+            "win": 0.0715,
+            "previous": 5.0466
+          },
+          "strawberry+grape": {
+            "n": 5609,
+            "stage": 5.331,
+            "total": 25.344,
+            "win": 0.068,
+            "previous": 5.0034
+          },
+          "strawberry+pineapple": {
+            "n": 5590,
+            "stage": 5.3109,
+            "total": 25.2165,
+            "win": 0.0699,
+            "previous": 4.9821
+          },
+          "strawberry+watermelon": {
+            "n": 5611,
+            "stage": 5.3522,
+            "total": 25.4444,
+            "win": 0.0815,
+            "previous": 4.9881
+          },
+          "watermelon+pineapple": {
+            "n": 5627,
+            "stage": 5.3718,
+            "total": 25.1564,
+            "win": 0.0679,
+            "previous": 4.9973
+          }
+        },
+        "capacity": {
+          "9": {
+            "n": 48000,
+            "stage": 5.3601,
+            "total": 25.3768,
+            "win": 0.0727,
+            "previous": 5.0104
+          },
+          "10": {
+            "n": 36000,
+            "stage": 5.3238,
+            "total": 25.3015,
+            "win": 0.0698,
+            "previous": 4.9861
+          }
+        },
+        "roles": {
+          "agent": {
+            "n": 6000,
+            "stage": 3.5204,
+            "total": 23.9753,
+            "win": 0.0523,
+            "previous": 10.3465
+          },
+          "democrat": {
+            "n": 36000,
+            "stage": 4.4129,
+            "total": 24.7849,
+            "win": 0.0516,
+            "previous": 10.3444
+          },
+          "detective": {
+            "n": 6000,
+            "stage": 4.4129,
+            "total": 24.8355,
+            "win": 0.0531,
+            "previous": 10.3622
+          },
+          "dictator": {
+            "n": 6000,
+            "stage": 6.6637,
+            "total": 26.7973,
+            "win": 0.1107,
+            "previous": 10.3153
+          },
+          "doctor": {
+            "n": 6000,
+            "stage": 4.4129,
+            "total": 24.824,
+            "win": 0.0531,
+            "previous": 10.3066
+          },
+          "fascist": {
+            "n": 6000,
+            "stage": 6.6637,
+            "total": 26.9467,
+            "win": 0.1186,
+            "previous": 10.3566
+          },
+          "maverick": {
+            "n": 6000,
+            "stage": 4.5213,
+            "total": 24.8974,
+            "win": 0.0841,
+            "previous": 10.3704
+          },
+          "politician": {
+            "n": 12000,
+            "stage": 6.6637,
+            "total": 26.9191,
+            "win": 0.1093,
+            "previous": 10.35
+          }
+        },
+        "seats": {
+          "1": {
+            "n": 6000,
+            "stage": 5.2265,
+            "total": 31.2704,
+            "win": 0.2456,
+            "previous": 17.5147
+          },
+          "2": {
+            "n": 6000,
+            "stage": 5.1485,
+            "total": 30.2574,
+            "win": 0.1881,
+            "previous": 15.946
+          },
+          "3": {
+            "n": 6000,
+            "stage": 5.0361,
+            "total": 29.2296,
+            "win": 0.1423,
+            "previous": 14.6824
+          },
+          "4": {
+            "n": 6000,
+            "stage": 5.0165,
+            "total": 28.3171,
+            "win": 0.1093,
+            "previous": 13.6667
+          },
+          "5": {
+            "n": 6000,
+            "stage": 5.0279,
+            "total": 27.6264,
+            "win": 0.0905,
+            "previous": 12.8048
+          },
+          "6": {
+            "n": 6000,
+            "stage": 4.9811,
+            "total": 26.8786,
+            "win": 0.0726,
+            "previous": 11.9355
+          },
+          "7": {
+            "n": 6000,
+            "stage": 4.9508,
+            "total": 26.1092,
+            "win": 0.0583,
+            "previous": 10.9931
+          },
+          "8": {
+            "n": 6000,
+            "stage": 4.9578,
+            "total": 25.0879,
+            "win": 0.0356,
+            "previous": 9.9408
+          },
+          "9": {
+            "n": 6000,
+            "stage": 5.0308,
+            "total": 24.1632,
+            "win": 0.0242,
+            "previous": 8.801
+          },
+          "10": {
+            "n": 6000,
+            "stage": 4.9623,
+            "total": 22.9166,
+            "win": 0.0148,
+            "previous": 7.579
+          },
+          "11": {
+            "n": 6000,
+            "stage": 4.9885,
+            "total": 21.9321,
+            "win": 0.0092,
+            "previous": 6.3852
+          },
+          "12": {
+            "n": 6000,
+            "stage": 4.8856,
+            "total": 20.8567,
+            "win": 0.0053,
+            "previous": 5.3756
+          },
+          "13": {
+            "n": 6000,
+            "stage": 4.8672,
+            "total": 20.2586,
+            "win": 0.0032,
+            "previous": 4.7451
+          },
+          "14": {
+            "n": 6000,
+            "stage": 4.9203,
+            "total": 19.9202,
+            "win": 0.0013,
+            "previous": 4.4542
+          }
+        },
+        "allies": {
+          "1–4": {
+            "n": 24927,
+            "stage": 4.8895,
+            "total": 24.8246,
+            "win": 0.0561,
+            "previous": 14.8973
+          },
+          "5–10": {
+            "n": 37441,
+            "stage": 5.0568,
+            "total": 25.4028,
+            "win": 0.0777,
+            "previous": 15.3688
+          },
+          "11–14": {
+            "n": 21632,
+            "stage": 5.029,
+            "total": 25.8429,
+            "win": 0.0783,
+            "previous": 15.8181
+          }
+        },
+        "captains": {
+          "1": {
+            "n": 78000,
+            "stage": 5.0665,
+            "total": 25.4216,
+            "win": 0.0732,
+            "previous": 20.3551
+          },
+          "2": {
+            "n": 6000,
+            "stage": 4.1356,
+            "total": 24.3435,
+            "win": 0.0486,
+            "previous": 20.2078
+          }
+        }
+      },
+      "alternatives": {
+        "bez-minority": {
+          "n": 3000,
+          "different": 0.8227,
+          "disjoint": 0.784,
+          "meanRankChange": 3.6164,
+          "staticDifferent": 0.4177,
+          "staticDisjoint": 0.357,
+          "gap": {
+            "mean": 2.7168,
+            "ci95": [
+              2.6347,
+              2.7989
+            ],
+            "p5": 0,
+            "p25": 0.7692,
+            "p50": 2.3077,
+            "p75": 3.8462,
+            "p95": 7.3077
+          },
+          "ties": 0.0673,
+          "locked": 0.0007,
+          "game": [
+            {
+              "game": "market",
+              "leadTie": 0.846,
+              "anyLeaderWins": 0.3967,
+              "uniqueLeaderWins": 0.2511,
+              "uniqueLeaderN": 462,
+              "lastContainsWinner": 0.0603,
+              "lastPlayerWins": 0.0133,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.4934,
+              "mean": 5.3269
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.1267,
+              "anyLeaderWins": 0.3557,
+              "uniqueLeaderWins": 0.3206,
+              "uniqueLeaderN": 2620,
+              "lastContainsWinner": 0.0007,
+              "lastPlayerWins": 0.0003,
+              "leadChanged": 0.8177,
+              "leadReplaced": 0.3653,
+              "r": 0.4555,
+              "mean": 5
+            },
+            {
+              "game": "race",
+              "leadTie": 0.072,
+              "anyLeaderWins": 0.5173,
+              "uniqueLeaderWins": 0.5072,
+              "uniqueLeaderN": 2784,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.6667,
+              "leadReplaced": 0.5543,
+              "r": 0.5097,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.0673,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2798,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5667,
+              "leadReplaced": 0.4827,
+              "r": 0.4504,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0.8423,
+            "meanBoost": 5.4294,
+            "changed": 0.1387,
+            "decisive": 0.1177
+          },
+          "meanChanges": 2.051
+        },
+        "bez-market": {
+          "n": 3000,
+          "different": 0.8257,
+          "disjoint": 0.799,
+          "meanRankChange": 3.8087,
+          "staticDifferent": 0.4663,
+          "staticDisjoint": 0.3977,
+          "gap": {
+            "mean": 2.684,
+            "ci95": [
+              2.5999,
+              2.768
+            ],
+            "p5": 0,
+            "p25": 0.7692,
+            "p50": 1.9231,
+            "p75": 3.8462,
+            "p95": 7.3077
+          },
+          "ties": 0.064,
+          "locked": 0.001,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.1957,
+              "anyLeaderWins": 0.264,
+              "uniqueLeaderWins": 0.2225,
+              "uniqueLeaderN": 2413,
+              "lastContainsWinner": 0.2737,
+              "lastPlayerWins": 0.0339,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.4182,
+              "mean": 5
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.138,
+              "anyLeaderWins": 0.3453,
+              "uniqueLeaderWins": 0.3047,
+              "uniqueLeaderN": 2586,
+              "lastContainsWinner": 0.0117,
+              "lastPlayerWins": 0.003,
+              "leadChanged": 0.5843,
+              "leadReplaced": 0.4533,
+              "r": 0.4734,
+              "mean": 5
+            },
+            {
+              "game": "race",
+              "leadTie": 0.091,
+              "anyLeaderWins": 0.5077,
+              "uniqueLeaderWins": 0.4943,
+              "uniqueLeaderN": 2727,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.6657,
+              "leadReplaced": 0.538,
+              "r": 0.5187,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.064,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2808,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5837,
+              "leadReplaced": 0.4923,
+              "r": 0.4879,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0,
+            "meanBoost": 0,
+            "changed": 0,
+            "decisive": 0
+          },
+          "meanChanges": 1.8337
+        },
+        "bez-dictator": {
+          "n": 3000,
+          "different": 0.7437,
+          "disjoint": 0.7,
+          "meanRankChange": 3.0466,
+          "staticDifferent": 0.4287,
+          "staticDisjoint": 0.3753,
+          "gap": {
+            "mean": 2.7186,
+            "ci95": [
+              2.6377,
+              2.7995
+            ],
+            "p5": 0,
+            "p25": 0.7692,
+            "p50": 2.3077,
+            "p75": 3.8462,
+            "p95": 6.9231
+          },
+          "ties": 0.0577,
+          "locked": 0.0003,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.1957,
+              "anyLeaderWins": 0.256,
+              "uniqueLeaderWins": 0.2172,
+              "uniqueLeaderN": 2413,
+              "lastContainsWinner": 0.2873,
+              "lastPlayerWins": 0.0351,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.4267,
+              "mean": 5
+            },
+            {
+              "game": "market",
+              "leadTie": 0.1043,
+              "anyLeaderWins": 0.2933,
+              "uniqueLeaderWins": 0.2661,
+              "uniqueLeaderN": 2687,
+              "lastContainsWinner": 0.0017,
+              "lastPlayerWins": 0.0005,
+              "leadChanged": 0.7813,
+              "leadReplaced": 0.586,
+              "r": 0.5177,
+              "mean": 5.3416
+            },
+            {
+              "game": "race",
+              "leadTie": 0.066,
+              "anyLeaderWins": 0.478,
+              "uniqueLeaderWins": 0.4693,
+              "uniqueLeaderN": 2802,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.683,
+              "leadReplaced": 0.5923,
+              "r": 0.5148,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.0577,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2827,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5907,
+              "leadReplaced": 0.522,
+              "r": 0.4245,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0.843,
+            "meanBoost": 5.6702,
+            "changed": 0.084,
+            "decisive": 0.0717
+          },
+          "meanChanges": 2.055
+        },
+        "bez-race": {
+          "n": 3000,
+          "different": 0.676,
+          "disjoint": 0.6173,
+          "meanRankChange": 2.5726,
+          "staticDifferent": 0.5107,
+          "staticDisjoint": 0.4423,
+          "gap": {
+            "mean": 2.6263,
+            "ci95": [
+              2.5457,
+              2.7069
+            ],
+            "p5": 0,
+            "p25": 0.7692,
+            "p50": 1.9231,
+            "p75": 3.8462,
+            "p95": 7.3077
+          },
+          "ties": 0.0583,
+          "locked": 0,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.1957,
+              "anyLeaderWins": 0.2783,
+              "uniqueLeaderWins": 0.237,
+              "uniqueLeaderN": 2413,
+              "lastContainsWinner": 0.2447,
+              "lastPlayerWins": 0.0298,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.4635,
+              "mean": 5
+            },
+            {
+              "game": "market",
+              "leadTie": 0.1043,
+              "anyLeaderWins": 0.358,
+              "uniqueLeaderWins": 0.3376,
+              "uniqueLeaderN": 2687,
+              "lastContainsWinner": 0.0003,
+              "lastPlayerWins": 0.0001,
+              "leadChanged": 0.7813,
+              "leadReplaced": 0.586,
+              "r": 0.5448,
+              "mean": 5.3416
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.067,
+              "anyLeaderWins": 0.4853,
+              "uniqueLeaderWins": 0.4752,
+              "uniqueLeaderN": 2799,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5497,
+              "leadReplaced": 0.4703,
+              "r": 0.487,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.0583,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2825,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5843,
+              "leadReplaced": 0.5147,
+              "r": 0.4187,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0.843,
+            "meanBoost": 5.6702,
+            "changed": 0.078,
+            "decisive": 0.062
+          },
+          "meanChanges": 1.9153
+        },
+        "bez-mutiny": {
+          "n": 3000,
+          "different": 0.538,
+          "disjoint": 0.47,
+          "meanRankChange": 1.827,
+          "staticDifferent": 0.538,
+          "staticDisjoint": 0.47,
+          "gap": {
+            "mean": 2.6855,
+            "ci95": [
+              2.6041,
+              2.7669
+            ],
+            "p5": 0,
+            "p25": 0.7692,
+            "p50": 1.9231,
+            "p75": 3.8462,
+            "p95": 7.3077
+          },
+          "ties": 0.057,
+          "locked": 0,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.1957,
+              "anyLeaderWins": 0.286,
+              "uniqueLeaderWins": 0.2375,
+              "uniqueLeaderN": 2413,
+              "lastContainsWinner": 0.2293,
+              "lastPlayerWins": 0.0279,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.4838,
+              "mean": 5
+            },
+            {
+              "game": "market",
+              "leadTie": 0.1043,
+              "anyLeaderWins": 0.3793,
+              "uniqueLeaderWins": 0.3576,
+              "uniqueLeaderN": 2687,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.7813,
+              "leadReplaced": 0.586,
+              "r": 0.5747,
+              "mean": 5.3416
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.067,
+              "anyLeaderWins": 0.4797,
+              "uniqueLeaderWins": 0.4648,
+              "uniqueLeaderN": 2799,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5497,
+              "leadReplaced": 0.4703,
+              "r": 0.465,
+              "mean": 5
+            },
+            {
+              "game": "race",
+              "leadTie": 0.057,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2829,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.592,
+              "leadReplaced": 0.5203,
+              "r": 0.4961,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0.843,
+            "meanBoost": 5.6702,
+            "changed": 0.0657,
+            "decisive": 0.0523
+          },
+          "meanChanges": 1.923
+        },
+        "bez-nagrody": {
+          "n": 3000,
+          "different": 0.4623,
+          "disjoint": 0.432,
+          "meanRankChange": 1.9587,
+          "gap": {
+            "mean": 3.0727,
+            "ci95": [
+              2.979,
+              3.1664
+            ],
+            "p5": 0.3846,
+            "p25": 1.1538,
+            "p50": 2.3077,
+            "p75": 4.2308,
+            "p95": 8.4615
+          },
+          "ties": 0.0477,
+          "locked": 0.0103,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.1957,
+              "anyLeaderWins": 0.2507,
+              "uniqueLeaderWins": 0.206,
+              "uniqueLeaderN": 2413,
+              "lastContainsWinner": 0.2863,
+              "lastPlayerWins": 0.0348,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.4295,
+              "mean": 5
+            },
+            {
+              "game": "market",
+              "leadTie": 0.098,
+              "anyLeaderWins": 0.3057,
+              "uniqueLeaderWins": 0.2831,
+              "uniqueLeaderN": 2706,
+              "lastContainsWinner": 0.0103,
+              "lastPlayerWins": 0.0028,
+              "leadChanged": 0.7783,
+              "leadReplaced": 0.5803,
+              "r": 0.4879,
+              "mean": 5.0001
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.0507,
+              "anyLeaderWins": 0.3837,
+              "uniqueLeaderWins": 0.3701,
+              "uniqueLeaderN": 2848,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5277,
+              "leadReplaced": 0.4553,
+              "r": 0.4284,
+              "mean": 5
+            },
+            {
+              "game": "race",
+              "leadTie": 0.0527,
+              "anyLeaderWins": 0.545,
+              "uniqueLeaderWins": 0.5376,
+              "uniqueLeaderN": 2842,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.559,
+              "leadReplaced": 0.4943,
+              "r": 0.4608,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.0477,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2857,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5177,
+              "leadReplaced": 0.455,
+              "r": 0.3695,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0,
+            "meanBoost": 0,
+            "changed": 0,
+            "decisive": 0
+          },
+          "meanChanges": 2.3827
+        },
+        "losowi-liderzy": {
+          "n": 3000,
+          "different": 0.5197,
+          "disjoint": 0.489,
+          "meanRankChange": 2.2229,
+          "gap": {
+            "mean": 2.9578,
+            "ci95": [
+              2.8673,
+              3.0483
+            ],
+            "p5": 0,
+            "p25": 1.1538,
+            "p50": 2.3077,
+            "p75": 4.2308,
+            "p95": 8.0769
+          },
+          "ties": 0.0557,
+          "locked": 0.0077,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.1957,
+              "anyLeaderWins": 0.2333,
+              "uniqueLeaderWins": 0.1969,
+              "uniqueLeaderN": 2413,
+              "lastContainsWinner": 0.3193,
+              "lastPlayerWins": 0.0387,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.3967,
+              "mean": 5
+            },
+            {
+              "game": "market",
+              "leadTie": 0.1043,
+              "anyLeaderWins": 0.291,
+              "uniqueLeaderWins": 0.2665,
+              "uniqueLeaderN": 2687,
+              "lastContainsWinner": 0.0083,
+              "lastPlayerWins": 0.0025,
+              "leadChanged": 0.7813,
+              "leadReplaced": 0.586,
+              "r": 0.4773,
+              "mean": 5.3416
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.0717,
+              "anyLeaderWins": 0.368,
+              "uniqueLeaderWins": 0.3494,
+              "uniqueLeaderN": 2785,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5443,
+              "leadReplaced": 0.461,
+              "r": 0.4188,
+              "mean": 5
+            },
+            {
+              "game": "race",
+              "leadTie": 0.0583,
+              "anyLeaderWins": 0.5227,
+              "uniqueLeaderWins": 0.5136,
+              "uniqueLeaderN": 2825,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5927,
+              "leadReplaced": 0.514,
+              "r": 0.4584,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.0557,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2833,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5447,
+              "leadReplaced": 0.4773,
+              "r": 0.3663,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0.843,
+            "meanBoost": 5.6702,
+            "changed": 0.0783,
+            "decisive": 0.0653
+          },
+          "meanChanges": 2.463
+        }
+      }
+    },
+    {
+      "alliances": true,
+      "full": {
+        "n": 6000,
+        "points": {
+          "mean": 25.2863,
+          "p5": 15.3846,
+          "p25": 21.1538,
+          "p50": 25.3846,
+          "p75": 29.6154,
+          "p95": 35.3846,
+          "histogram": [
+            3,
+            292,
+            3270,
+            12571,
+            23705,
+            24283,
+            14616,
+            4588,
+            639,
+            33,
+            0
+          ]
+        },
+        "gap": {
+          "mean": 2.9717,
+          "ci95": [
+            2.9076,
+            3.0359
+          ],
+          "p5": 0.3846,
+          "p25": 1.1538,
+          "p50": 2.3077,
+          "p75": 4.2308,
+          "p95": 8.0769
+        },
+        "ties": 0.0492,
+        "locked": 0.0107,
+        "cannotLose": 0.013,
+        "sameFinalAsBeforeMutiny": 0.4748,
+        "meanChanges": 2.4798,
+        "meanDisjoint": 2.1173,
+        "anyChange": 0.9725,
+        "award": {
+          "frequency": 0.837,
+          "meanBoost": 4.7868,
+          "changed": 0.1005,
+          "decisive": 0.085
+        },
+        "behavior": {
+          "deals": 80.8227,
+          "defections": 38.5252,
+          "helps": 4.9952,
+          "blocks": 15.5763,
+          "mutinies": 1.4065,
+          "loyalShips": 1.9522,
+          "stranded": 8.0587,
+          "randomLaws": 0.0385,
+          "governmentRejections": 0.5988
+        },
+        "game": [
+          {
+            "game": "minority",
+            "leadTie": 0.2105,
+            "anyLeaderWins": 0.1967,
+            "uniqueLeaderWins": 0.1571,
+            "uniqueLeaderN": 4737,
+            "lastContainsWinner": 0.36,
+            "lastPlayerWins": 0.0426,
+            "leadChanged": 0,
+            "leadReplaced": 0,
+            "r": 0.3279,
+            "mean": 5
+          },
+          {
+            "game": "market",
+            "leadTie": 0.1133,
+            "anyLeaderWins": 0.3145,
+            "uniqueLeaderWins": 0.3008,
+            "uniqueLeaderN": 5320,
+            "lastContainsWinner": 0.0053,
+            "lastPlayerWins": 0.0023,
+            "leadChanged": 0.8533,
+            "leadReplaced": 0.7148,
+            "r": 0.4148,
+            "mean": 5.2863
+          },
+          {
+            "game": "dictator",
+            "leadTie": 0.0788,
+            "anyLeaderWins": 0.3985,
+            "uniqueLeaderWins": 0.3866,
+            "uniqueLeaderN": 5527,
+            "lastContainsWinner": 0,
+            "lastPlayerWins": 0,
+            "leadChanged": 0.5307,
+            "leadReplaced": 0.4482,
+            "r": 0.4384,
+            "mean": 5
+          },
+          {
+            "game": "race",
+            "leadTie": 0.0583,
+            "anyLeaderWins": 0.5408,
+            "uniqueLeaderWins": 0.5329,
+            "uniqueLeaderN": 5650,
+            "lastContainsWinner": 0,
+            "lastPlayerWins": 0,
+            "leadChanged": 0.5707,
+            "leadReplaced": 0.4952,
+            "r": 0.4815,
+            "mean": 5
+          },
+          {
+            "game": "mutiny",
+            "leadTie": 0.0492,
+            "anyLeaderWins": 1,
+            "uniqueLeaderWins": 1,
+            "uniqueLeaderN": 5705,
+            "lastContainsWinner": 0,
+            "lastPlayerWins": 0,
+            "leadChanged": 0.5252,
+            "leadReplaced": 0.4592,
+            "r": 0.4211,
+            "mean": 5
+          }
+        ],
+        "profilesByGame": {
+          "minority": {
+            "analityczny": {
+              "n": 12000,
+              "stage": 3.3837,
+              "total": 23.8535,
+              "win": 0.0463,
+              "previous": 0
+            },
+            "nieprzewidywalny": {
+              "n": 12000,
+              "stage": 7.1325,
+              "total": 26.8932,
+              "win": 0.1094,
+              "previous": 0
+            },
+            "oportunista": {
+              "n": 12000,
+              "stage": 3.7867,
+              "total": 25.8333,
+              "win": 0.0784,
+              "previous": 0
+            },
+            "ostrożny": {
+              "n": 12000,
+              "stage": 3.9842,
+              "total": 23.907,
+              "win": 0.0476,
+              "previous": 0
+            },
+            "rankingowy": {
+              "n": 12000,
+              "stage": 3.766,
+              "total": 25.7682,
+              "win": 0.077,
+              "previous": 0
+            },
+            "ryzykant": {
+              "n": 12000,
+              "stage": 4.99,
+              "total": 24.4306,
+              "win": 0.05,
+              "previous": 0
+            },
+            "współpracujący": {
+              "n": 12000,
+              "stage": 7.957,
+              "total": 26.3185,
+              "win": 0.0913,
+              "previous": 0
+            }
+          },
+          "market": {
+            "analityczny": {
+              "n": 12000,
+              "stage": 5.2011,
+              "total": 23.8535,
+              "win": 0.0463,
+              "previous": 3.3837
+            },
+            "nieprzewidywalny": {
+              "n": 12000,
+              "stage": 5.027,
+              "total": 26.8932,
+              "win": 0.1094,
+              "previous": 7.1325
+            },
+            "oportunista": {
+              "n": 12000,
+              "stage": 6.7621,
+              "total": 25.8333,
+              "win": 0.0784,
+              "previous": 3.7867
+            },
+            "ostrożny": {
+              "n": 12000,
+              "stage": 3.9984,
+              "total": 23.907,
+              "win": 0.0476,
+              "previous": 3.9842
+            },
+            "rankingowy": {
+              "n": 12000,
+              "stage": 6.629,
+              "total": 25.7682,
+              "win": 0.077,
+              "previous": 3.766
+            },
+            "ryzykant": {
+              "n": 12000,
+              "stage": 6.4034,
+              "total": 24.4306,
+              "win": 0.05,
+              "previous": 4.99
+            },
+            "współpracujący": {
+              "n": 12000,
+              "stage": 2.9834,
+              "total": 26.3185,
+              "win": 0.0913,
+              "previous": 7.957
+            }
+          },
+          "dictator": {
+            "analityczny": {
+              "n": 12000,
+              "stage": 4.9587,
+              "total": 23.8535,
+              "win": 0.0463,
+              "previous": 8.5847
+            },
+            "nieprzewidywalny": {
+              "n": 12000,
+              "stage": 5.0766,
+              "total": 26.8932,
+              "win": 0.1094,
+              "previous": 12.1594
+            },
+            "oportunista": {
+              "n": 12000,
+              "stage": 4.9641,
+              "total": 25.8333,
+              "win": 0.0784,
+              "previous": 10.5487
+            },
+            "ostrożny": {
+              "n": 12000,
+              "stage": 4.9451,
+              "total": 23.907,
+              "win": 0.0476,
+              "previous": 7.9826
+            },
+            "rankingowy": {
+              "n": 12000,
+              "stage": 4.9925,
+              "total": 25.7682,
+              "win": 0.077,
+              "previous": 10.3951
+            },
+            "ryzykant": {
+              "n": 12000,
+              "stage": 5.0363,
+              "total": 24.4306,
+              "win": 0.05,
+              "previous": 11.3934
+            },
+            "współpracujący": {
+              "n": 12000,
+              "stage": 5.0267,
+              "total": 26.3185,
+              "win": 0.0913,
+              "previous": 10.9404
+            }
+          },
+          "race": {
+            "analityczny": {
+              "n": 12000,
+              "stage": 4.9145,
+              "total": 23.8535,
+              "win": 0.0463,
+              "previous": 13.5434
+            },
+            "nieprzewidywalny": {
+              "n": 12000,
+              "stage": 4.9276,
+              "total": 26.8932,
+              "win": 0.1094,
+              "previous": 17.2361
+            },
+            "oportunista": {
+              "n": 12000,
+              "stage": 5.0394,
+              "total": 25.8333,
+              "win": 0.0784,
+              "previous": 15.5128
+            },
+            "ostrożny": {
+              "n": 12000,
+              "stage": 4.942,
+              "total": 23.907,
+              "win": 0.0476,
+              "previous": 12.9277
+            },
+            "rankingowy": {
+              "n": 12000,
+              "stage": 5.1068,
+              "total": 25.7682,
+              "win": 0.077,
+              "previous": 15.3876
+            },
+            "ryzykant": {
+              "n": 12000,
+              "stage": 5.1213,
+              "total": 24.4306,
+              "win": 0.05,
+              "previous": 16.4297
+            },
+            "współpracujący": {
+              "n": 12000,
+              "stage": 4.9484,
+              "total": 26.3185,
+              "win": 0.0913,
+              "previous": 15.9671
+            }
+          },
+          "mutiny": {
+            "analityczny": {
+              "n": 12000,
+              "stage": 5.3957,
+              "total": 23.8535,
+              "win": 0.0463,
+              "previous": 18.4579
+            },
+            "nieprzewidywalny": {
+              "n": 12000,
+              "stage": 4.7296,
+              "total": 26.8932,
+              "win": 0.1094,
+              "previous": 22.1636
+            },
+            "oportunista": {
+              "n": 12000,
+              "stage": 5.2811,
+              "total": 25.8333,
+              "win": 0.0784,
+              "previous": 20.5522
+            },
+            "ostrożny": {
+              "n": 12000,
+              "stage": 6.0372,
+              "total": 23.907,
+              "win": 0.0476,
+              "previous": 17.8697
+            },
+            "rankingowy": {
+              "n": 12000,
+              "stage": 5.2737,
+              "total": 25.7682,
+              "win": 0.077,
+              "previous": 20.4944
+            },
+            "ryzykant": {
+              "n": 12000,
+              "stage": 2.8796,
+              "total": 24.4306,
+              "win": 0.05,
+              "previous": 21.551
+            },
+            "współpracujący": {
+              "n": 12000,
+              "stage": 5.403,
+              "total": 26.3185,
+              "win": 0.0913,
+              "previous": 20.9155
+            }
+          }
+        },
+        "profiles": {
+          "analityczny": {
+            "n": 12000,
+            "stage": 5.3957,
+            "total": 23.8535,
+            "win": 0.0463,
+            "previous": 18.4579
+          },
+          "nieprzewidywalny": {
+            "n": 12000,
+            "stage": 4.7296,
+            "total": 26.8932,
+            "win": 0.1094,
+            "previous": 22.1636
+          },
+          "oportunista": {
+            "n": 12000,
+            "stage": 5.2811,
+            "total": 25.8333,
+            "win": 0.0784,
+            "previous": 20.5522
+          },
+          "ostrożny": {
+            "n": 12000,
+            "stage": 6.0372,
+            "total": 23.907,
+            "win": 0.0476,
+            "previous": 17.8697
+          },
+          "rankingowy": {
+            "n": 12000,
+            "stage": 5.2737,
+            "total": 25.7682,
+            "win": 0.077,
+            "previous": 20.4944
+          },
+          "ryzykant": {
+            "n": 12000,
+            "stage": 2.8796,
+            "total": 24.4306,
+            "win": 0.05,
+            "previous": 21.551
+          },
+          "współpracujący": {
+            "n": 12000,
+            "stage": 5.403,
+            "total": 26.3185,
+            "win": 0.0913,
+            "previous": 20.9155
+          }
+        },
+        "fruits": {
+          "apple+banana": {
+            "n": 5585,
+            "stage": 5.2912,
+            "total": 25.169,
+            "win": 0.0708,
+            "previous": 4.9583
+          },
+          "apple+grape": {
+            "n": 5622,
+            "stage": 5.3744,
+            "total": 25.2864,
+            "win": 0.0656,
+            "previous": 5.0155
+          },
+          "apple+pineapple": {
+            "n": 5604,
+            "stage": 5.2122,
+            "total": 25.1782,
+            "win": 0.0661,
+            "previous": 5.0395
+          },
+          "apple+strawberry": {
+            "n": 5575,
+            "stage": 5.3892,
+            "total": 25.3453,
+            "win": 0.0701,
+            "previous": 4.9932
+          },
+          "apple+watermelon": {
+            "n": 5574,
+            "stage": 5.3122,
+            "total": 25.3495,
+            "win": 0.0716,
+            "previous": 5.027
+          },
+          "banana+grape": {
+            "n": 5632,
+            "stage": 5.3177,
+            "total": 25.3364,
+            "win": 0.0746,
+            "previous": 5.0367
+          },
+          "banana+pineapple": {
+            "n": 5617,
+            "stage": 5.2337,
+            "total": 25.2453,
+            "win": 0.0706,
+            "previous": 4.9872
+          },
+          "banana+strawberry": {
+            "n": 5582,
+            "stage": 5.3451,
+            "total": 25.3361,
+            "win": 0.0753,
+            "previous": 4.9608
+          },
+          "banana+watermelon": {
+            "n": 5601,
+            "stage": 5.3024,
+            "total": 25.3646,
+            "win": 0.0697,
+            "previous": 4.9716
+          },
+          "grape+pineapple": {
+            "n": 5573,
+            "stage": 5.2353,
+            "total": 25.3582,
+            "win": 0.0743,
+            "previous": 5.025
+          },
+          "grape+watermelon": {
+            "n": 5598,
+            "stage": 5.2718,
+            "total": 25.2249,
+            "win": 0.0737,
+            "previous": 5.0304
+          },
+          "strawberry+grape": {
+            "n": 5609,
+            "stage": 5.2673,
+            "total": 25.2532,
+            "win": 0.0722,
+            "previous": 4.9545
+          },
+          "strawberry+pineapple": {
+            "n": 5590,
+            "stage": 5.2218,
+            "total": 25.2209,
+            "win": 0.0719,
+            "previous": 5.0076
+          },
+          "strawberry+watermelon": {
+            "n": 5611,
+            "stage": 5.2867,
+            "total": 25.4037,
+            "win": 0.0743,
+            "previous": 4.9964
+          },
+          "watermelon+pineapple": {
+            "n": 5627,
+            "stage": 5.2343,
+            "total": 25.2239,
+            "win": 0.0705,
+            "previous": 4.9963
+          }
+        },
+        "capacity": {
+          "9": {
+            "n": 48000,
+            "stage": 5.3714,
+            "total": 25.379,
+            "win": 0.0729,
+            "previous": 5.002
+          },
+          "10": {
+            "n": 36000,
+            "stage": 5.1729,
+            "total": 25.1627,
+            "win": 0.0694,
+            "previous": 4.9973
+          }
+        },
+        "roles": {
+          "agent": {
+            "n": 6000,
+            "stage": 3.2842,
+            "total": 23.6763,
+            "win": 0.0457,
+            "previous": 10.2839
+          },
+          "democrat": {
+            "n": 36000,
+            "stage": 4.3415,
+            "total": 24.6497,
+            "win": 0.0485,
+            "previous": 10.2924
+          },
+          "detective": {
+            "n": 6000,
+            "stage": 4.3415,
+            "total": 24.6873,
+            "win": 0.0503,
+            "previous": 10.3221
+          },
+          "dictator": {
+            "n": 6000,
+            "stage": 6.8277,
+            "total": 26.9936,
+            "win": 0.1219,
+            "previous": 10.2153
+          },
+          "doctor": {
+            "n": 6000,
+            "stage": 4.3415,
+            "total": 24.6431,
+            "win": 0.0517,
+            "previous": 10.3025
+          },
+          "fascist": {
+            "n": 6000,
+            "stage": 6.8277,
+            "total": 27.0315,
+            "win": 0.1188,
+            "previous": 10.2616
+          },
+          "maverick": {
+            "n": 6000,
+            "stage": 4.6727,
+            "total": 24.956,
+            "win": 0.086,
+            "previous": 10.2999
+          },
+          "politician": {
+            "n": 12000,
+            "stage": 6.8277,
+            "total": 27.0611,
+            "win": 0.1173,
+            "previous": 10.2844
+          }
+        },
+        "seats": {
+          "1": {
+            "n": 6000,
+            "stage": 5.2944,
+            "total": 31.4582,
+            "win": 0.2795,
+            "previous": 16.7969
+          },
+          "2": {
+            "n": 6000,
+            "stage": 5.1928,
+            "total": 29.719,
+            "win": 0.1742,
+            "previous": 14.938
+          },
+          "3": {
+            "n": 6000,
+            "stage": 5.0988,
+            "total": 28.7323,
+            "win": 0.1338,
+            "previous": 13.7652
+          },
+          "4": {
+            "n": 6000,
+            "stage": 4.9876,
+            "total": 27.8011,
+            "win": 0.1019,
+            "previous": 12.9411
+          },
+          "5": {
+            "n": 6000,
+            "stage": 4.978,
+            "total": 27.0913,
+            "win": 0.0792,
+            "previous": 12.2424
+          },
+          "6": {
+            "n": 6000,
+            "stage": 4.9503,
+            "total": 26.4565,
+            "win": 0.0603,
+            "previous": 11.5847
+          },
+          "7": {
+            "n": 6000,
+            "stage": 4.9876,
+            "total": 25.8947,
+            "win": 0.0525,
+            "previous": 10.9194
+          },
+          "8": {
+            "n": 6000,
+            "stage": 4.9814,
+            "total": 25.1687,
+            "win": 0.0375,
+            "previous": 10.2256
+          },
+          "9": {
+            "n": 6000,
+            "stage": 4.9903,
+            "total": 24.5195,
+            "win": 0.034,
+            "previous": 9.4449
+          },
+          "10": {
+            "n": 6000,
+            "stage": 4.9437,
+            "total": 23.4658,
+            "win": 0.0213,
+            "previous": 8.4954
+          },
+          "11": {
+            "n": 6000,
+            "stage": 4.9192,
+            "total": 22.3831,
+            "win": 0.0146,
+            "previous": 7.3251
+          },
+          "12": {
+            "n": 6000,
+            "stage": 4.909,
+            "total": 21.2747,
+            "win": 0.0067,
+            "previous": 6.0275
+          },
+          "13": {
+            "n": 6000,
+            "stage": 4.897,
+            "total": 20.2569,
+            "win": 0.0031,
+            "previous": 4.9442
+          },
+          "14": {
+            "n": 6000,
+            "stage": 4.8698,
+            "total": 19.7866,
+            "win": 0.0014,
+            "previous": 4.3582
+          }
+        },
+        "allies": {
+          "1–4": {
+            "n": 24992,
+            "stage": 4.9778,
+            "total": 24.8708,
+            "win": 0.058,
+            "previous": 14.8542
+          },
+          "5–10": {
+            "n": 36540,
+            "stage": 5.0374,
+            "total": 25.3183,
+            "win": 0.0767,
+            "previous": 15.2986
+          },
+          "11–14": {
+            "n": 22468,
+            "stage": 4.9638,
+            "total": 25.6965,
+            "win": 0.0778,
+            "previous": 15.7471
+          }
+        },
+        "captains": {
+          "1": {
+            "n": 78000,
+            "stage": 5.0516,
+            "total": 25.3429,
+            "win": 0.0729,
+            "previous": 20.2912
+          },
+          "2": {
+            "n": 6000,
+            "stage": 4.3287,
+            "total": 24.5512,
+            "win": 0.0518,
+            "previous": 20.2225
+          }
+        }
+      },
+      "alternatives": {
+        "bez-minority": {
+          "n": 3000,
+          "different": 0.875,
+          "disjoint": 0.8497,
+          "meanRankChange": 4.0922,
+          "staticDifferent": 0.4223,
+          "staticDisjoint": 0.363,
+          "gap": {
+            "mean": 2.7938,
+            "ci95": [
+              2.7085,
+              2.8792
+            ],
+            "p5": 0,
+            "p25": 0.7692,
+            "p50": 1.9231,
+            "p75": 4.2308,
+            "p95": 7.6923
+          },
+          "ties": 0.0543,
+          "locked": 0.0013,
+          "game": [
+            {
+              "game": "market",
+              "leadTie": 0.8343,
+              "anyLeaderWins": 0.4023,
+              "uniqueLeaderWins": 0.2414,
+              "uniqueLeaderN": 497,
+              "lastContainsWinner": 0.0497,
+              "lastPlayerWins": 0.0127,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.5172,
+              "mean": 5.2892
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.122,
+              "anyLeaderWins": 0.4047,
+              "uniqueLeaderWins": 0.3762,
+              "uniqueLeaderN": 2634,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.8147,
+              "leadReplaced": 0.3753,
+              "r": 0.4617,
+              "mean": 5
+            },
+            {
+              "game": "race",
+              "leadTie": 0.0647,
+              "anyLeaderWins": 0.538,
+              "uniqueLeaderWins": 0.5246,
+              "uniqueLeaderN": 2806,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.6103,
+              "leadReplaced": 0.499,
+              "r": 0.5101,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.0543,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2837,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5367,
+              "leadReplaced": 0.462,
+              "r": 0.4521,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0.8323,
+            "meanBoost": 4.8629,
+            "changed": 0.1267,
+            "decisive": 0.1023
+          },
+          "meanChanges": 1.9617
+        },
+        "bez-market": {
+          "n": 3000,
+          "different": 0.866,
+          "disjoint": 0.84,
+          "meanRankChange": 4.0092,
+          "staticDifferent": 0.509,
+          "staticDisjoint": 0.444,
+          "gap": {
+            "mean": 2.7555,
+            "ci95": [
+              2.6733,
+              2.8377
+            ],
+            "p5": 0,
+            "p25": 1.1538,
+            "p50": 2.3077,
+            "p75": 3.8462,
+            "p95": 7.3077
+          },
+          "ties": 0.0507,
+          "locked": 0.0013,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.206,
+              "anyLeaderWins": 0.2973,
+              "uniqueLeaderWins": 0.2481,
+              "uniqueLeaderN": 2382,
+              "lastContainsWinner": 0.243,
+              "lastPlayerWins": 0.0291,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.4548,
+              "mean": 5
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.13,
+              "anyLeaderWins": 0.3753,
+              "uniqueLeaderWins": 0.3398,
+              "uniqueLeaderN": 2610,
+              "lastContainsWinner": 0.007,
+              "lastPlayerWins": 0.0017,
+              "leadChanged": 0.6083,
+              "leadReplaced": 0.4697,
+              "r": 0.4688,
+              "mean": 5
+            },
+            {
+              "game": "race",
+              "leadTie": 0.074,
+              "anyLeaderWins": 0.517,
+              "uniqueLeaderWins": 0.5072,
+              "uniqueLeaderN": 2778,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.6297,
+              "leadReplaced": 0.5077,
+              "r": 0.5167,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.0507,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2848,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.557,
+              "leadReplaced": 0.483,
+              "r": 0.5057,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0,
+            "meanBoost": 0,
+            "changed": 0,
+            "decisive": 0
+          },
+          "meanChanges": 1.795
+        },
+        "bez-dictator": {
+          "n": 3000,
+          "different": 0.781,
+          "disjoint": 0.7407,
+          "meanRankChange": 3.3638,
+          "staticDifferent": 0.418,
+          "staticDisjoint": 0.364,
+          "gap": {
+            "mean": 2.5536,
+            "ci95": [
+              2.4757,
+              2.6315
+            ],
+            "p5": 0,
+            "p25": 0.7692,
+            "p50": 1.9231,
+            "p75": 3.8462,
+            "p95": 6.5385
+          },
+          "ties": 0.0647,
+          "locked": 0.0007,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.206,
+              "anyLeaderWins": 0.2063,
+              "uniqueLeaderWins": 0.1612,
+              "uniqueLeaderN": 2382,
+              "lastContainsWinner": 0.3513,
+              "lastPlayerWins": 0.0418,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.3498,
+              "mean": 5
+            },
+            {
+              "game": "market",
+              "leadTie": 0.115,
+              "anyLeaderWins": 0.339,
+              "uniqueLeaderWins": 0.3198,
+              "uniqueLeaderN": 2655,
+              "lastContainsWinner": 0.001,
+              "lastPlayerWins": 0.0004,
+              "leadChanged": 0.8553,
+              "leadReplaced": 0.714,
+              "r": 0.4495,
+              "mean": 5.2835
+            },
+            {
+              "game": "race",
+              "leadTie": 0.063,
+              "anyLeaderWins": 0.481,
+              "uniqueLeaderWins": 0.4685,
+              "uniqueLeaderN": 2811,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.6387,
+              "leadReplaced": 0.5397,
+              "r": 0.5322,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.0647,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2806,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5917,
+              "leadReplaced": 0.519,
+              "r": 0.4782,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0.8333,
+            "meanBoost": 4.7615,
+            "changed": 0.1127,
+            "decisive": 0.092
+          },
+          "meanChanges": 2.0857
+        },
+        "bez-race": {
+          "n": 3000,
+          "different": 0.6493,
+          "disjoint": 0.5933,
+          "meanRankChange": 2.5746,
+          "staticDifferent": 0.495,
+          "staticDisjoint": 0.4237,
+          "gap": {
+            "mean": 2.6499,
+            "ci95": [
+              2.5702,
+              2.7295
+            ],
+            "p5": 0,
+            "p25": 0.7692,
+            "p50": 1.9231,
+            "p75": 3.8462,
+            "p95": 7.3077
+          },
+          "ties": 0.058,
+          "locked": 0,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.206,
+              "anyLeaderWins": 0.216,
+              "uniqueLeaderWins": 0.1704,
+              "uniqueLeaderN": 2382,
+              "lastContainsWinner": 0.3257,
+              "lastPlayerWins": 0.0388,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.3758,
+              "mean": 5
+            },
+            {
+              "game": "market",
+              "leadTie": 0.115,
+              "anyLeaderWins": 0.3847,
+              "uniqueLeaderWins": 0.3672,
+              "uniqueLeaderN": 2655,
+              "lastContainsWinner": 0.0007,
+              "lastPlayerWins": 0.0003,
+              "leadChanged": 0.8553,
+              "leadReplaced": 0.714,
+              "r": 0.4689,
+              "mean": 5.2835
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.0727,
+              "anyLeaderWins": 0.4983,
+              "uniqueLeaderWins": 0.4845,
+              "uniqueLeaderN": 2782,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.528,
+              "leadReplaced": 0.4447,
+              "r": 0.5015,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.058,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2826,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5747,
+              "leadReplaced": 0.5017,
+              "r": 0.4923,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0.8333,
+            "meanBoost": 4.7615,
+            "changed": 0.1137,
+            "decisive": 0.0943
+          },
+          "meanChanges": 1.958
+        },
+        "bez-mutiny": {
+          "n": 3000,
+          "different": 0.522,
+          "disjoint": 0.4543,
+          "meanRankChange": 1.883,
+          "staticDifferent": 0.522,
+          "staticDisjoint": 0.4543,
+          "gap": {
+            "mean": 2.7088,
+            "ci95": [
+              2.6256,
+              2.7921
+            ],
+            "p5": 0,
+            "p25": 0.7692,
+            "p50": 2.3077,
+            "p75": 3.8462,
+            "p95": 7.3077
+          },
+          "ties": 0.0583,
+          "locked": 0,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.206,
+              "anyLeaderWins": 0.206,
+              "uniqueLeaderWins": 0.1587,
+              "uniqueLeaderN": 2382,
+              "lastContainsWinner": 0.308,
+              "lastPlayerWins": 0.0369,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.3752,
+              "mean": 5
+            },
+            {
+              "game": "market",
+              "leadTie": 0.115,
+              "anyLeaderWins": 0.3997,
+              "uniqueLeaderWins": 0.3834,
+              "uniqueLeaderN": 2655,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.8553,
+              "leadReplaced": 0.714,
+              "r": 0.4993,
+              "mean": 5.2835
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.0727,
+              "anyLeaderWins": 0.509,
+              "uniqueLeaderWins": 0.4968,
+              "uniqueLeaderN": 2782,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.528,
+              "leadReplaced": 0.4447,
+              "r": 0.4962,
+              "mean": 5
+            },
+            {
+              "game": "race",
+              "leadTie": 0.0583,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2825,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5613,
+              "leadReplaced": 0.491,
+              "r": 0.5471,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0.8333,
+            "meanBoost": 4.7615,
+            "changed": 0.121,
+            "decisive": 0.0953
+          },
+          "meanChanges": 1.9447
+        },
+        "bez-nagrody": {
+          "n": 3000,
+          "different": 0.5617,
+          "disjoint": 0.532,
+          "meanRankChange": 2.467,
+          "gap": {
+            "mean": 2.9382,
+            "ci95": [
+              2.8471,
+              3.0293
+            ],
+            "p5": 0,
+            "p25": 1.1538,
+            "p50": 2.3077,
+            "p75": 4.2308,
+            "p95": 8.0769
+          },
+          "ties": 0.0533,
+          "locked": 0.009,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.206,
+              "anyLeaderWins": 0.198,
+              "uniqueLeaderWins": 0.1495,
+              "uniqueLeaderN": 2382,
+              "lastContainsWinner": 0.363,
+              "lastPlayerWins": 0.0431,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.3356,
+              "mean": 5
+            },
+            {
+              "game": "market",
+              "leadTie": 0.075,
+              "anyLeaderWins": 0.3053,
+              "uniqueLeaderWins": 0.2944,
+              "uniqueLeaderN": 2775,
+              "lastContainsWinner": 0.0047,
+              "lastPlayerWins": 0.0019,
+              "leadChanged": 0.8443,
+              "leadReplaced": 0.6953,
+              "r": 0.3972,
+              "mean": 5.0001
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.055,
+              "anyLeaderWins": 0.3967,
+              "uniqueLeaderWins": 0.3859,
+              "uniqueLeaderN": 2835,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.517,
+              "leadReplaced": 0.4597,
+              "r": 0.4376,
+              "mean": 5
+            },
+            {
+              "game": "race",
+              "leadTie": 0.062,
+              "anyLeaderWins": 0.5553,
+              "uniqueLeaderWins": 0.5448,
+              "uniqueLeaderN": 2814,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.558,
+              "leadReplaced": 0.492,
+              "r": 0.4853,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.0533,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2840,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5227,
+              "leadReplaced": 0.4447,
+              "r": 0.4189,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0,
+            "meanBoost": 0,
+            "changed": 0,
+            "decisive": 0
+          },
+          "meanChanges": 2.442
+        },
+        "losowi-liderzy": {
+          "n": 3000,
+          "different": 0.735,
+          "disjoint": 0.6967,
+          "meanRankChange": 3.2057,
+          "gap": {
+            "mean": 2.9486,
+            "ci95": [
+              2.8571,
+              3.04
+            ],
+            "p5": 0,
+            "p25": 1.1538,
+            "p50": 2.3077,
+            "p75": 4.2308,
+            "p95": 8.0769
+          },
+          "ties": 0.0553,
+          "locked": 0.0113,
+          "game": [
+            {
+              "game": "minority",
+              "leadTie": 0.206,
+              "anyLeaderWins": 0.1967,
+              "uniqueLeaderWins": 0.1545,
+              "uniqueLeaderN": 2382,
+              "lastContainsWinner": 0.3693,
+              "lastPlayerWins": 0.0436,
+              "leadChanged": 0,
+              "leadReplaced": 0,
+              "r": 0.3205,
+              "mean": 5
+            },
+            {
+              "game": "market",
+              "leadTie": 0.115,
+              "anyLeaderWins": 0.3127,
+              "uniqueLeaderWins": 0.293,
+              "uniqueLeaderN": 2655,
+              "lastContainsWinner": 0.007,
+              "lastPlayerWins": 0.003,
+              "leadChanged": 0.8553,
+              "leadReplaced": 0.714,
+              "r": 0.405,
+              "mean": 5.2835
+            },
+            {
+              "game": "dictator",
+              "leadTie": 0.0847,
+              "anyLeaderWins": 0.397,
+              "uniqueLeaderWins": 0.3835,
+              "uniqueLeaderN": 2746,
+              "lastContainsWinner": 0.0007,
+              "lastPlayerWins": 0.0004,
+              "leadChanged": 0.5387,
+              "leadReplaced": 0.451,
+              "r": 0.4281,
+              "mean": 5
+            },
+            {
+              "game": "race",
+              "leadTie": 0.065,
+              "anyLeaderWins": 0.5437,
+              "uniqueLeaderWins": 0.5365,
+              "uniqueLeaderN": 2805,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.572,
+              "leadReplaced": 0.483,
+              "r": 0.4849,
+              "mean": 5
+            },
+            {
+              "game": "mutiny",
+              "leadTie": 0.0553,
+              "anyLeaderWins": 1,
+              "uniqueLeaderWins": 1,
+              "uniqueLeaderN": 2834,
+              "lastContainsWinner": 0,
+              "lastPlayerWins": 0,
+              "leadChanged": 0.5263,
+              "leadReplaced": 0.4563,
+              "r": 0.4232,
+              "mean": 5
+            }
+          ],
+          "award": {
+            "frequency": 0.8333,
+            "meanBoost": 4.7615,
+            "changed": 0.1,
+            "decisive": 0.0793
+          },
+          "meanChanges": 2.4923
+        }
+      }
+    }
+  ]
+}

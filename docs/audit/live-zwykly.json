@@ -1,0 +1,160 @@
+{
+  "scenario": "zwykły",
+  "elapsedSeconds": 428,
+  "stages": [
+    {
+      "module": "minority",
+      "rounds": 5,
+      "seconds": 43,
+      "points": [
+        1247400,
+        1247400,
+        3187800,
+        1247400,
+        1247400,
+        3187800,
+        1247400,
+        1247400,
+        3187800,
+        1247400,
+        1247400,
+        3187800,
+        1247400,
+        1247400
+      ]
+    },
+    {
+      "module": "market",
+      "rounds": 5,
+      "seconds": 104,
+      "points": [
+        3603600,
+        3603600,
+        3049200,
+        1663200,
+        831600,
+        1940400,
+        831600,
+        138600,
+        1386000,
+        2356200,
+        2356200,
+        831600,
+        2772000,
+        3326400
+      ]
+    },
+    {
+      "module": "dictator",
+      "rounds": 7,
+      "seconds": 132,
+      "points": [
+        554400,
+        2633400,
+        554400,
+        554400,
+        2633400,
+        1386000,
+        554400,
+        2633400,
+        2633400,
+        554400,
+        2633400,
+        2633400,
+        2633400,
+        2633400
+      ]
+    },
+    {
+      "module": "race",
+      "rounds": 6,
+      "seconds": 58,
+      "points": [
+        1801800,
+        1801800,
+        1801800,
+        1801800,
+        1801800,
+        1801800,
+        1801800,
+        1801800,
+        1801800,
+        1801800,
+        1801800,
+        1801800,
+        1801800,
+        1801800
+      ]
+    },
+    {
+      "module": "mutiny",
+      "rounds": 5,
+      "seconds": 65,
+      "points": [
+        2494800,
+        3049200,
+        0,
+        2217600,
+        1663200,
+        1386000,
+        693000,
+        1940400,
+        3049200,
+        1108800,
+        693000,
+        3603600,
+        277200,
+        3049200
+      ]
+    }
+  ],
+  "totals": [
+    9702000,
+    12335400,
+    8593200,
+    7484400,
+    8177400,
+    9702000,
+    5128200,
+    7761600,
+    12058200,
+    7068600,
+    8731800,
+    12058200,
+    8731800,
+    12058200
+  ],
+  "notes": [
+    {
+      "at": 52285,
+      "event": "minority: rozliczenie i ranking zgodne z niezależnym przeliczeniem"
+    },
+    {
+      "at": 155940,
+      "event": "market: rozliczenie i ranking zgodne z niezależnym przeliczeniem"
+    },
+    {
+      "at": 287480,
+      "event": "dictator: rozliczenie i ranking zgodne z niezależnym przeliczeniem"
+    },
+    {
+      "at": 345121,
+      "event": "race: rozliczenie i ranking zgodne z niezależnym przeliczeniem"
+    },
+    {
+      "at": 410450,
+      "event": "mutiny: rozliczenie i ranking zgodne z niezależnym przeliczeniem"
+    }
+  ],
+  "usage": {
+    "sdkRequests": 1181,
+    "browserSupabaseRequests": 1885,
+    "browserFrontendRequests": 202,
+    "browser429": 0,
+    "realtimePeak": 4,
+    "realtimeFrames": 2265,
+    "realtimeFramesInPeakSecond": 60,
+    "observers": 12,
+    "observerFrames": 6780
+  }
+}
